@@ -1,0 +1,13 @@
+[Unit]
+Description=BeagleBone USB SSH Network Gadget
+After=sys-kernel-config.mount
+Before=network.target dropbear.socket
+Wants=dropbear.socket
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/setup-usb-ssh.sh
+
+[Install]
+WantedBy=multi-user.target
