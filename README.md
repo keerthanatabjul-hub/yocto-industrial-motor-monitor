@@ -1,950 +1,670 @@
-<div align="center">
+<div align="center">⚙️ 🛡️ Industrial Motor Guardian
 
-# 💡 EcoLight Maestro
+Yocto-Based Industrial Motor Monitoring and Safety System
 
-### RTC-Based Adaptive Smart Street Lighting System with IoT Monitoring
+Industrial motor control • Smart monitoring • Fault detection • Safety protection
 
-**Smart lighting • Adaptive control • Live IoT telemetry**
+"BeagleBone Black" (https://img.shields.io/badge/Board-BeagleBone%20Black-333333?style=for-the-badge&logo=beagleboard)
+"Yocto" (https://img.shields.io/badge/Yocto-Scarthgap-2E8B57?style=for-the-badge)
+"Embedded C" (https://img.shields.io/badge/Embedded-C-00599C?style=for-the-badge&logo=c)
+"Linux" (https://img.shields.io/badge/Linux-Embedded%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+"GPIO" (https://img.shields.io/badge/Linux-GPIO-2563EB?style=for-the-badge)
+"I2C" (https://img.shields.io/badge/Interface-I2C-9333EA?style=for-the-badge)
+"systemd" (https://img.shields.io/badge/Service-systemd-16A34A?style=for-the-badge)
 
-![ARM7](https://img.shields.io/badge/ARM7-LPC2129-2563EB?style=for-the-badge)
-![Embedded C](https://img.shields.io/badge/Embedded-C-00599C?style=for-the-badge&logo=c)
-![ESP32](https://img.shields.io/badge/ESP32-WiFi-E7352C?style=for-the-badge&logo=espressif)
-![MQTT](https://img.shields.io/badge/MQTT-HiveMQ-660066?style=for-the-badge)
-![Proteus](https://img.shields.io/badge/Simulation-Proteus-16A34A?style=for-the-badge)
-![Keil](https://img.shields.io/badge/IDE-Keil%20uVision-F59E0B?style=for-the-badge)
+Motor Control · Stall Monitoring · Flame Detection · Thermal Protection · EEPROM Logging
 
-**4 Lighting Zones · 3 Configurable Thresholds · 4 Brightness Levels**
+"Features" (#-implemented-features) •
+"Architecture" (#-system-architecture) •
+"Hardware" (#-hardware-and-pin-mapping) •
+"Firmware" (#-embedded-c-firmware-modules) •
+"Yocto Linux" (#-yocto-linux-integration) •
+"EEPROM" (#-i2c-eeprom-storage) •
+"Demonstration" (#-project-demonstration) •
+"Screenshots" (#-screenshots)
 
-[Features](#-implemented-features) •
-[Architecture](#-system-architecture) •
-[Calibration](#-ldr-threshold-calibration) •
-[Firmware](#-firmware-source-code) •
-[ESP32 MQTT](#-esp32-mqtt-gateway) •
-[Proteus](#-proteus-simulation) •
-[Demonstration](#-project-demonstration) •
-[Screenshots](#-screenshots)
+</div>---
 
-</div>
+📌 Project Overview
 
----
+Industrial Motor Guardian is a Yocto-based industrial motor monitoring and safety system developed using the BeagleBone Black single-board computer and Embedded C.
 
-## 📌 Project Overview
+The system controls a DC motor and monitors different operating conditions using multiple sensors. It is designed to detect abnormal conditions and initiate the configured safety response.
 
-EcoLight Maestro is an RTC-based adaptive smart street lighting system developed using the LPC2129 ARM7 microcontroller and Embedded C.
+The project integrates:
 
-The system automatically controls streetlight brightness based on ambient light intensity, RTC scheduling, and zone-wise motion monitoring.
+- IR sensor for motor obstruction or stall monitoring.
+- Flame sensor for fire detection.
+- LM35 temperature sensor for thermal monitoring.
+- I2C EEPROM for non-volatile data storage.
+- L298N motor driver for DC motor control.
+- Red and green LEDs for visual status indication.
+- Buzzer for audible fault alerts.
+- BeagleBone Black for embedded Linux-based control.
 
-It supports four lighting zones with four brightness levels:
+The application runs on a customized Yocto Linux image and uses Linux GPIO, IIO ADC, I2C interfaces, and systemd services.
 
-- 100% brightness
-- 60% brightness
-- 30% brightness
-- 0% brightness (OFF)
+The project also includes USB ECM gadget networking and Dropbear SSH support for development and remote access.
 
-The system provides a password-protected LCD and keypad interface for configuration, status monitoring, threshold calibration, and event logging.
+✨ Implemented Features
 
-An ESP32 acts as an IoT gateway, receiving UART telemetry from the LPC2129 and publishing data to the HiveMQ MQTT broker. A web dashboard displays live system information.
+Feature| Description
+Motor Control| Forward, reverse, and stop operations
+IR Monitoring| Monitors configured obstruction or stall conditions
+Stall Protection| Stops the motor when the implemented stall condition is detected
+Flame Monitoring| Reads the flame sensor input
+Fire Protection| Intended motor shutdown and alert on flame detection
+Temperature Monitoring| Reads LM35 temperature through Linux IIO ADC
+Temperature Warning| Configurable temperature warning threshold
+Thermal Shutdown| Stops motor operation at the configured shutdown threshold
+EEPROM Storage| I2C-based non-volatile storage
+Boot Counter| Boot-count information, subject to application implementation
+Fault Monitoring| Tracks supported motor and safety faults
+LED Indication| Green and red LED status indication
+Buzzer Alert| Audible fault indication
+Status Monitoring| Displays current system information
+Configuration| Uses an application configuration file
+Yocto Integration| Custom Linux image and application recipes
+systemd Service| Manages application startup
+USB Networking| USB ECM gadget networking
+SSH Access| Dropbear-based remote access
 
-## ✨ Implemented Features
+🏗️ System Architecture
 
-| Feature | Description |
-|---|---|
-| Adaptive Lighting | Automatic brightness control using LDR readings |
-| RTC Scheduling | Configurable ON/OFF schedule |
-| Four Lighting Zones | Zone-wise lighting control |
-| Four Brightness Levels | 0%, 30%, 60%, and 100% |
-| LDR Calibration | Three configurable ADC thresholds |
-| Motion Monitoring | Zone-wise motion monitoring |
-| AUTO/MANUAL Mode | Automatic and manual operation |
-| LCD Interface | Real-time status and configuration |
-| Keypad Interface | Menu navigation and configuration |
-| Password Protection | Protected configuration menus |
-| Password Change | Change existing password |
-| Fault Monitoring | Fault and alarm indication |
-| Event Logger | Circular buffer storing up to 10 operations |
-| Automatic Timeout | Automatic exit from inactive menus |
-| IoT Monitoring | ESP32 Wi-Fi and MQTT integration |
-| Live Dashboard | Browser-based monitoring |
+The system is organized around the BeagleBone Black, which acts as the central controller for motor operation, sensor monitoring, and safety management.
 
-## 🏗️ System Architecture
+Overall System Architecture
 
-### Four Geographical Lighting Zones
-
-The system is organized into four independent geographical lighting zones.
-
-Each zone represents a different location, not an individual road lane.
-
-| Zone | Example Location |
-|---|---|
-| Zone 1 | Residential Area |
-| Zone 2 | Business District |
-| Zone 3 | Industrial Area |
-| Zone 4 | Outer Ring Road |
-
-Streetlights within each zone are controlled together, while the LPC2129 manages all four zones independently.
-
-### Four-Location System Architecture Illustration
-
-<img width="1536" height="1024" alt="EcoLight Maestro Smart City Architecture" src="https://github.com/user-attachments/assets/93366d19-3c9f-4cad-acda-df551f88f894" />
-
-
-### Overall Controller Architecture
-
-```mermaid
 flowchart TD
-    A[LDR Sensor] --> B[LPC2129 ARM7]
-    C[RTC Module] --> B
-    D[Motion Sensors] --> B
-    E[Keypad] --> B
+    A[Power Supply] --> B[BeagleBone Black]
+    B --> C[Yocto Linux]
+    C --> D[Industrial Motor Application]
 
-    B --> F[LCD Display]
-    B --> G[Four Lighting Zones]
-    B --> H[Fault and Alarm]
-    B --> I[UART Communication]
+    D --> E[Motor Control]
+    D --> F[Safety Manager]
+    D --> G[Temperature Monitor]
+    D --> H[EEPROM Storage]
+    D --> I[Alert Manager]
 
-    I --> J[ESP32 Gateway]
-    J --> K[Wi-Fi]
-    K --> L[HiveMQ MQTT Broker]
-    L --> M[Web Dashboard]
-    L --> N[Mobile Monitoring]
-```
+    F --> J[IR Sensor]
+    F --> K[Flame Sensor]
+    G --> L[LM35 Sensor]
 
-### Main Controller – LPC2129 ARM7
+    E --> M[L298N Motor Driver]
+    M --> N[DC Motor]
 
-- Reads ADC values from the LDR sensor.
-- Reads RTC time and date.
-- Evaluates the lighting schedule.
-- Processes motion inputs.
-- Controls four lighting zones.
-- Updates LCD and keypad menus.
-- Monitors faults.
-- Sends telemetry through UART.
+    I --> O[Red LED]
+    I --> P[Green LED]
+    I --> Q[Buzzer]
 
-### IoT Gateway – ESP32
+    H --> R[I2C EEPROM]
 
-- Receives UART data from LPC2129.
-- Connects to Wi-Fi.
-- Publishes telemetry to HiveMQ using MQTT.
-- Maintains MQTT connectivity.
-- Sends data to the live web dashboard.
+Main Controller – BeagleBone Black
 
-## ⚙️ Working Principle
+Responsibilities:
 
-1. LPC2129 reads ambient light intensity through ADC.
-2. RTC provides the current time and date.
-3. Scheduler checks the configured lighting schedule.
-4. Firmware evaluates ADC values against configured thresholds.
-5. Motion inputs are monitored for four lighting zones.
-6. Controller updates brightness and zone outputs.
-7. LCD displays current system status.
-8. Telemetry is transmitted to ESP32 through UART.
-9. ESP32 publishes information to HiveMQ MQTT broker.
-10. Web dashboard displays live system information.
+- Runs the custom Yocto Linux operating system.
+- Executes the industrial motor monitoring application.
+- Controls motor direction through GPIO.
+- Reads IR sensor status.
+- Monitors flame sensor input.
+- Reads LM35 temperature using Linux IIO.
+- Communicates with the I2C EEPROM.
+- Controls LED and buzzer outputs.
+- Evaluates configured safety conditions.
+- Provides status information through the application console.
 
-## 🔄 Firmware Flowchart
+Motor Driver – L298N
 
-```mermaid
+Responsibilities:
+
+- Receives motor direction signals from the BeagleBone Black.
+- Controls DC motor direction.
+- Provides the motor-driving interface between the controller and motor power supply.
+- Prevents the motor load from being driven directly by controller GPIO pins.
+
+Sensor Monitoring
+
+Sensor / Device| Purpose
+IR Sensor| Motor obstruction or stall monitoring
+Flame Sensor| Flame monitoring
+LM35| Temperature measurement
+AT24Cxx EEPROM| Non-volatile data storage
+
+Alert System
+
+- Green LED indicates normal motor operation.
+- Red LED indicates a configured fault condition.
+- Buzzer provides audible fault alerts.
+
+⚙️ Working Principle
+
+1. BeagleBone Black boots using the custom Yocto Linux image.
+2. The systemd service starts the industrial motor application.
+3. The application initializes the required GPIO, ADC, and I2C interfaces.
+4. The controller monitors the IR sensor.
+5. The controller checks the flame sensor input.
+6. The LM35 temperature is periodically sampled through the Linux IIO interface.
+7. The safety manager evaluates the monitored conditions.
+8. Motor operation is controlled through the L298N driver.
+9. If a configured fault condition occurs, the motor is stopped and the corresponding alert is requested.
+10. Supported system information is stored through the EEPROM interface.
+11. The application displays system status and fault information.
+
+🔄 System Monitoring and Safety Flowchart
+
 flowchart TD
-    A([Start]) --> B[Initialize LPC2129 Peripherals]
-    B --> C[Read LDR ADC Value]
-    C --> D[Read RTC Time and Date]
-    D --> E[Check Lighting Schedule]
-    E --> F[Read Motion Inputs]
-    F --> G{AUTO or MANUAL Mode?}
-    G -->|AUTO| H[Evaluate ADC Thresholds]
-    G -->|MANUAL| I[Use Manual Brightness]
-    H --> J[Determine Brightness Level]
-    I --> J
-    J --> K[Update Four Lighting Zones]
-    K --> L[Update LCD Status]
-    L --> M[Check Fault and Alarm]
-    M --> N[Send UART Telemetry]
-    N --> O[ESP32 Publishes MQTT Data]
-    O --> P[Update Dashboard]
-    P --> C
-```
-
-## 🖥️ Local Configuration and Status Interface
-
-The LCD and keypad provide a local interface to interact with the streetlight controller.
-
-Available operations include:
-
-- View system status.
-- Configure RTC scheduling.
-- Change operating mode.
-- Configure LDR thresholds.
-- Monitor four lighting zones.
-- View motion status.
-- Check fault and alarm information.
-- Change password.
-- View event logger information.
-- Exit the menu.
-
-## 📊 System Status Monitoring
-
-The system status menu provides:
-
-- Current date and time.
-- AUTO/MANUAL operating mode.
-- Configured ON/OFF schedule.
-- ADC value.
-- Current brightness level.
-- Four-zone brightness status.
-- Motion status.
-- Fault status.
-- Alarm status.
-
-## ⏱️ Automatic Menu Timeout and System Resumption
-
-If the user does not provide input within the configured time limit, the system exits the menu and resumes normal operation.
-
-LCD message:
-
-```text
-TIME LIMIT OVER
-RESUMING...
-```
-
-## 🌗 LDR Threshold Calibration
-
-The system uses a 10-bit ADC with a range of 0–1023.
-
-Three configurable thresholds determine brightness:
-
-| Threshold | Example Value |
-|---|---:|
-| T100 | 300 |
-| T60 | 600 |
-| T30 | 850 |
-
-### Brightness Decision Logic
-
-| ADC Condition | Brightness |
-|---|---:|
-| ADC ≤ T100 | 100% |
-| T100 < ADC ≤ T60 | 60% |
-| T60 < ADC ≤ T30 | 30% |
-| ADC > T30 | 0% (OFF) |
-
-Intended threshold order:
-
-```text
-T100 < T60 < T30
-```
-
-### Illustrative C Logic
-
-```c
-if (adc_value <= T100)
-{
-    brightness = 100;
-}
-else if ((adc_value > T100) && (adc_value <= T60))
-{
-    brightness = 60;
-}
-else if ((adc_value > T60) && (adc_value <= T30))
-{
-    brightness = 30;
-}
-else
-{
-    brightness = 0;
-}
-```
+    A([Power ON]) --> B[BeagleBone Black Boots]
+    B --> C[Yocto Linux Starts]
+    C --> D[systemd Starts Application]
+    D --> E[Initialize GPIO ADC I2C]
 
-This is an illustrative representation. Refer to the actual firmware in `brightness.c` for the exact implementation.
+    E --> F[Read IR Sensor]
+    F --> G[Read Flame Sensor]
+    G --> H[Read LM35 Temperature]
 
-### Calibration Workflow
+    H --> I{Evaluate Safety Conditions}
 
-1. Enter the password-protected configuration menu.
-2. Select LDR threshold calibration.
-3. Enter the required threshold values.
-4. Save the updated configuration.
-5. LCD displays `CAL UPDATED`.
-6. Updated thresholds are used by the lighting control logic.
-
-The firmware includes EEPROM-related storage functionality. Persistence across power cycles should be verified against the actual implementation.
-
-## 🧪 Demonstrated Simulation Results
+    I -->|Normal| J[Motor Operation]
+    I -->|Stall| K[Stop Motor]
+    I -->|Flame Detected| L[Fire Alert]
+    I -->|High Temperature| M[Thermal Shutdown]
 
-Example telemetry:
-
-```text
-========== ECOLIGHT STATUS ==========
-
-TIME: 18:00:30
-DATE: 16/05/2026
-
-MODE: AUTO
-
-ON TIME: 18:00
-OFF TIME: 06:00
-
-ADC: 341
-
-THRESHOLDS:
-T100=300
-T60=600
-T30=850
-
-DISPLAY B: 60%
-
-ZONE BRIGHTNESS:
-Z1=60%
-Z2=60%
-Z3=60%
-Z4=60%
-
-MOTION:
-Z1=0
-Z2=0
-Z3=0
-Z4=0
-
-FAULT: NO FAULT
-ALARM: IDLE
-```
-
-Additional demonstrated messages:
-
-```text
-CAL UPDATED
-ON TIME SAVED
-```
-
-| ADC Value | Displayed Brightness |
-|---:|---:|
-| 341 | 60% |
-| 682 | 30% |
-
-## 🔌 LPC2129 Peripherals and Interfaces
-
-| Peripheral | Purpose |
-|---|---|
-| GPIO | Digital input/output control |
-| ADC | LDR sensor reading |
-| RTC | Date and time scheduling |
-| PWM / Timers | Brightness control and timing |
-| EINT0 | External interrupt handling |
-| UART | Communication with ESP32 |
-| SPI / Shift Register | Lighting-zone output control |
-| I2C | EEPROM-related communication |
-| LCD | Local system display |
-| Keypad | Configuration and navigation |
-
----
-
-# 💻 Firmware Source Code
-
-**Click any filename to open its source code directly on GitHub.**
-
-Repository: [Smart-Street-Light-RTC-LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
-
-### Main Application
-
-| File | Responsibility |
-|---|---|
-| [main.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/main.c) | Main program entry point |
-| [app.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/app.c) | Application logic |
-| [app.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/app.h) | Application declarations |
-| [streetlight.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/streetlight.c) | Streetlight control |
-| [streetlight.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/streetlight.h) | Streetlight declarations |
-
-### ADC and Brightness Control
-
-| File | Responsibility |
-|---|---|
-| [adc.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc.c) | ADC configuration and reading |
-| [adc.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc.h) | ADC declarations |
-| [brightness.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/brightness.c) | Brightness decision logic |
-| [brightness.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/brightness.h) | Brightness declarations |
-| [pwm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pwm.c) | PWM-related control |
-| [pwm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pwm.h) | PWM declarations |
-| [led.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/led.c) | LED control |
-| [led.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/led.h) | LED declarations |
-
-### RTC and Scheduling
-
-| File | Responsibility |
-|---|---|
-| [rtc.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/rtc.c) | RTC handling |
-| [rtc.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/rtc.h) | RTC declarations |
-| [scheduler.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/scheduler.c) | Lighting schedule |
-| [scheduler.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/scheduler.h) | Scheduler declarations |
-| [date_utils.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/date_utils.c) | Date utilities |
-| [date_utils.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/date_utils.h) | Date utility declarations |
-
-### Motion, Fault and Alarm
-
-| File | Responsibility |
-|---|---|
-| [motion.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/motion.c) | Motion input handling |
-| [motion.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/motion.h) | Motion declarations |
-| [fault.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/fault.c) | Fault monitoring |
-| [fault.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/fault.h) | Fault declarations |
-| [alarm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/alarm.c) | Alarm handling |
-| [alarm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/alarm.h) | Alarm declarations |
-
-### LCD and Keypad Interface
-
-| File | Responsibility |
-|---|---|
-| [lcd.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd.c) | LCD interface |
-| [lcd.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd.h) | LCD declarations |
-| [kpm.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm.c) | Keypad interface |
-| [kpm.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm.h) | Keypad declarations |
-| [ui_mannager.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.c) | User-interface management |
-| [ui_mannager.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.h) | User-interface declarations |
-
-### Configuration and EEPROM
-
-| File | Responsibility |
-|---|---|
-| [config.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config.c) | Configuration handling |
-| [config.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config.h) | Configuration declarations |
-| [config_storage.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config_storage.c) | Configuration storage |
-| [config_storage.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/config_storage.h) | Storage declarations |
-| [eeprom.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eeprom.c) | EEPROM communication |
-| [eeprom.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eeprom.h) | EEPROM declarations |
-| [i2c.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c.c) | I2C communication |
-| [i2c.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c.h) | I2C declarations |
-
-### Event Logger and Communication
-
-| File | Responsibility |
-|---|---|
-| [event_logger.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.c) | Circular buffer event logging |
-| [event_logger.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.h) | Event logger declarations |
-| [uart_monitor.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/uart_monitor.c) | UART monitoring |
-| [uart_monitor.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/uart_monitor.h) | UART monitor declarations |
-| [soft_uart.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/soft_uart.c) | Software UART |
-| [soft_uart.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/soft_uart.h) | Software UART declarations |
-
-### SPI and Lighting Zones
-
-| File | Responsibility |
-|---|---|
-| [spi_shift.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/spi_shift.c) | Shift-register communication |
-| [spi_shift.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/spi_shift.h) | Shift-register declarations |
-| [zone_light_spi.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/zone_light_spi.c) | Zone lighting interface |
-| [zone_light_spi.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/zone_light_spi.h) | Zone lighting declarations |
-
-### Timers, Delays and Pin Configuration
-
-| File | Responsibility |
-|---|---|
-| [delay.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/delay.c) | Delay functions |
-| [delay.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/delay.h) | Delay declarations |
-| [timer.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/timer.c) | Timer functions |
-| [timer.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/timer.h) | Timer declarations |
-| [eint.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eint.c) | External interrupt handling |
-| [eint.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/eint.h) | External interrupt declarations |
-| [pin_connect_block.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_connect_block.c) | Pin configuration |
-| [pin_connect_block.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_connect_block.h) | Pin configuration declarations |
-
-## 📄 Supporting Header Files
-
-| Header File | Link |
-|---|---|
-| adc_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/adc_defines.h) |
-| defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/defines.h) |
-| kpm_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/kpm_defines.h) |
-| lcd_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/lcd_defines.h) |
-| i2c_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/i2c_defines.h) |
-| pin_fun_defines.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/pin_fun_defines.h) |
-| types.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/types.h) |
-| britness.h | [Open](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/britness.h) |
-
----
-
-# 🌐 ESP32 MQTT Gateway
-
-The ESP32 works as an IoT communication gateway between LPC2129 and the MQTT broker.
-
-### ESP32 Firmware
-
-**Source directory:**
-
-[📂 Open ESP32 MQTT Firmware Folder](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/tree/main/smart_streetlight_mqtt)
-
-**Direct source code:**
-
-[💻 Open smart_streetlight_mqtt.ino](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
-
-### ESP32 Firmware Responsibilities
-
-- Wi-Fi connection.
-- UART data reception.
-- MQTT broker connection.
-- MQTT topic publishing.
-- Reconnection handling.
-- Telemetry forwarding.
-
-### Libraries
-
-```cpp
-#include <WiFi.h>
-#include <PubSubClient.h>
-```
-
-Configure your own Wi-Fi credentials before uploading.
-
-**Never upload personal Wi-Fi passwords or private credentials to GitHub.**
-
-### MQTT Configuration
-
-| Parameter | Configuration |
-|---|---|
-| Microcontroller | LPC2129 |
-| IoT Gateway | ESP32 |
-| Communication | UART |
-| UART Baud Rate | 9600 |
-| MQTT Broker | broker.hivemq.com |
-| MQTT Port | 1883 |
-| MQTT Topic | esp32/a7a9f4/streetlight |
-| MQTT QoS | 0 |
-| MQTT Library | PubSubClient |
-| Dashboard | HTML / JavaScript |
-
-The demonstration uses the public HiveMQ broker over TCP port 1883. This is suitable for demonstration, not secure production deployment.
-
-### MQTT Communication Flow
-
-```mermaid
-flowchart LR
-    A[LPC2129] -->|UART 9600| B[ESP32]
-    B -->|Wi-Fi| C[HiveMQ MQTT Broker]
-    C -->|MQTT Subscription| D[Web Dashboard]
-    C -->|MQTT Subscription| E[Mobile Client]
-```
-
-### Live Dashboard
-
-[🌐 Open EcoLight Maestro Live Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
-
-[📄 View Dashboard HTML Source Code](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/mqtt_dashboard/ecolight.html)
-
-## 🔬 Proteus Simulation
-
-The LPC2129 firmware is simulated using Proteus Design Suite.
-
-### Proteus Project Files
-
-| File | Description |
-|---|---|
-| [mini_project.pdsprj](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/proteus_simulation/mini_project.pdsprj) | Proteus simulation project |
-| [Street_Light.hex](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/proteus_simulation/Street_Light.hex) | LPC2129 program HEX file |
-
-[📂 Open Proteus Simulation Folder](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/tree/main/proteus_simulation)
-
-### How to Run Proteus Simulation
-
-1. Open the Proteus project file from GitHub.
-2. Download `mini_project.pdsprj` and `Street_Light.hex`.
-3. Open the project using Proteus Design Suite.
-4. Configure the LPC2129 program file path to the HEX file.
-5. Configure COMPIM with the appropriate COM port.
-6. Set serial communication to 9600 baud, 8N1.
-7. Start the simulation.
-8. Observe the streetlight controller operation.
-
-**Note:** GitHub does not execute Proteus projects inside the browser. Download the project and open it using Proteus Design Suite to view and run the simulation.
-
-## 🛠️ Tools and Technologies
-
-| Tool / Technology | Purpose |
-|---|---|
-| Keil µVision | LPC2129 firmware development |
-| Embedded C | Main controller firmware |
-| LPC2129 ARM7 | Main microcontroller |
-| Proteus | Circuit design and simulation |
-| COMPIM | Serial communication |
-| Virtual Terminal | UART debugging |
-| I2C Debugger | I2C monitoring |
-| Flash Magic | Microcontroller programming |
-| Arduino IDE | ESP32 firmware development |
-| ESP32 | Wi-Fi and MQTT gateway |
-| WiFi.h | Wi-Fi connectivity |
-| PubSubClient | MQTT communication |
-| HiveMQ | MQTT broker |
-| HTML / CSS / JavaScript | Web dashboard |
-| Git / GitHub | Version control |
-
-## 📁 Project Structure
-
-```text
-Smart-Street-Light-RTC-LDR/
+    J --> N[Update Status and Logs]
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O[EEPROM Storage]
+    O --> F
+
+The diagram represents the intended application-level safety workflow. Actual behavior depends on the implemented firmware and configured sensor logic.
+
+🖥️ Application Status and Commands
+
+The application provides a command-line interface for motor control and system monitoring.
+
+Available Commands
+
+Command| Responsibility
+"forward"| Runs the motor in the forward direction
+"reverse"| Runs the motor in the reverse direction
+"stop"| Stops the motor
+"status"| Displays current system status
+"faults"| Displays fault information
+"reset"| Resets the supported application state
+"clear-faults"| Clears supported fault records
+"help"| Displays available commands
+"quit"| Exits the application
+
+Example Status Output
+
+========================================
+       INDUSTRIAL MOTOR GUARDIAN
+========================================
+
+PROJECT      : Yocto-Based Motor Control,
+               Stall, Flame, Thermal Safety
+               and EEPROM Logging
+
+STATE        : IDLE
+
+IR_RAW       : 0
+FLAME_RAW    : 0
+
+TEMPERATURE  : [Actual reading]
+
+MOTOR        : STOPPED
+
+FAULT        : NONE
+
+EEPROM       : [Actual status]
+
+BOOT_COUNT   : [Actual value]
+
+========================================
+
+Replace the example with the complete status output captured from the actual BeagleBone Black application.
+
+⚙️ Motor Control and Stall Monitoring
+
+The system uses an L298N motor driver to control the DC motor.
+
+The BeagleBone Black controls the motor direction through GPIO signals.
+
+Motor Control Operations
+
+Command| Operation
+"forward"| Forward rotation
+"reverse"| Reverse rotation
+"stop"| Motor stop
+
+Motor Control Hardware
+
+- BeagleBone Black
+- L298N motor driver
+- DC motor
+- External motor power supply
+
+IR-Based Stall Monitoring
+
+The IR sensor is used to monitor the configured motor obstruction or stall condition.
+
+Configuration
+
+Parameter| Value
+Stall Timeout| 3000 ms
+Direction Change Delay| 300 ms
+
+Intended Stall Detection Sequence
+
+1. The application reads the IR sensor.
+2. The sensor state is evaluated by the monitoring logic.
+3. The configured timeout is used to identify a stall-related condition.
+4. The motor is stopped when the implemented stall condition is satisfied.
+5. Fault information is reported.
+
+Motor Operation
+
+Add actual photographs showing forward and reverse motor operation.
+
+🔥 Flame Detection
+
+The flame sensor is connected to a BeagleBone Black GPIO input.
+
+The configured sensor logic uses an active-low detection level:
+
+flame_active_level=0
+
+Intended Flame Detection Sequence
+
+1. The application reads the flame sensor GPIO.
+2. The sensor value is compared with the configured active level.
+3. When flame detection is recognized, the safety logic requests motor shutdown.
+4. The red LED and buzzer provide fault indication.
+5. The fault information is reported through the application status and logging mechanisms.
+
+Flame Detection Configuration
+
+Parameter| Configuration
+Sensor| Flame Sensor
+Interface| GPIO
+Active Level| LOW
+Fault Response| Intended motor shutdown and alert
+
+Important: Flame sensor detection and threshold adjustment must be calibrated using the actual sensor module. The physical sensor response should be demonstrated before claiming reliable flame detection.
+
+Flame Sensor Monitoring
+
+Add an actual photograph showing the flame sensor and application response.
+
+🌡️ LM35 Temperature Monitoring
+
+The system uses an LM35 temperature sensor for motor-environment temperature monitoring.
+
+The sensor produces an analog voltage proportional to temperature.
+
+The BeagleBone Black reads this signal through its ADC interface using Linux IIO.
+
+ADC Configuration
+
+Parameter| Configuration
+Sensor| LM35
+Interface| BeagleBone Black ADC
+IIO Device| "/sys/bus/iio/devices/iio:device0"
+ADC Input| "in_voltage0_raw"
+ADC Reference| 1800 mV
+ADC Resolution| 12-bit
+Maximum Raw Value| 4095
+Sampling Interval| 1000 ms
+
+Temperature Calculation
+
+millivolts = (raw_value * 1800) / 4095;
+
+temperature_c = millivolts / 10;
+
+The LM35 produces approximately 10 mV per degree Celsius.
+
+Temperature Protection
+
+Condition| Temperature
+Normal Operation| Below 60°C
+Temperature Warning| 60°C
+Thermal Shutdown| 75°C
+
+The application is configured with a 60°C warning threshold and a 75°C thermal shutdown threshold.
+
+Verify the sensor calibration, ADC scaling, and actual shutdown behavior on the physical board before describing them as validated results.
+
+LM35 Temperature Monitoring
+
+Add an actual terminal screenshot showing raw ADC, calculated voltage, and temperature.
+
+💾 I2C EEPROM Storage
+
+The project includes an I2C EEPROM interface for non-volatile storage.
+
+EEPROM retains supported data even after the system is powered off.
+
+EEPROM Configuration
+
+Parameter| Configuration
+Interface| I2C
+Linux Device| "/dev/i2c-2"
+I2C Address| "0x50"
+Device Family| AT24Cxx
+
+EEPROM Responsibilities
+
+- Persistent system information.
+- Boot-count storage, if implemented in the application.
+- Supported fault or event information.
+- Data retention across power cycles.
+
+EEPROM Verification
+
+1. Check I2C bus availability.
+2. Detect the EEPROM address.
+3. Write a test value to a safe, reserved EEPROM location.
+4. Read back the same value.
+5. Restart the application or board.
+6. Verify that the stored value is retained.
+
+Example Linux commands:
+
+i2cdetect -y 2
+
+Use the correct EEPROM address and a safe test location when performing read/write verification.
+
+Do not use an application-managed EEPROM address for manual testing unless its storage layout is understood.
+
+EEPROM Read and Write Verification
+
+Add actual EEPROM read/write terminal output.
+
+🚨 LED and Buzzer Indication
+
+The project uses two LEDs and a buzzer to indicate system operating conditions.
+
+Intended Indication Behavior
+
+System Condition| Green LED| Red LED| Buzzer
+IDLE| OFF| OFF| OFF
+RUNNING| ON| OFF| OFF
+STALL_FAULT| OFF| ON| Slow beep
+FIRE_FAULT| OFF| ON| ON
+THERMAL_FAULT| OFF| ON| Fast beep
+TEMP_WARNING| As configured| Warning indication| As configured
+
+This table describes the intended indication behavior. Confirm the actual alert patterns against the running application.
+
+Fault Indication
+
+Add photographs of normal and fault indication.
+
+🔌 Hardware and Pin Mapping
+
+Hardware Components
+
+Component| Purpose
+BeagleBone Black| Main controller
+DC Motor| Motor control demonstration
+L298N| Motor driver
+IR Sensor| Stall or obstruction monitoring
+Flame Sensor| Flame monitoring
+LM35| Temperature measurement
+AT24Cxx EEPROM| Non-volatile storage
+Red LED| Fault indication
+Green LED| Normal-operation indication
+Buzzer| Audible alerts
+Battery / Power Supply| Motor and system power
+FTDI232| USB-to-UART serial debugging
+
+BeagleBone Black Pin Mapping
+
+Function| BeagleBone Black Pin
+Motor IN1| P8_12
+Motor IN2| P8_14
+IR Sensor| P8_16
+Flame Sensor| P8_17
+Red LED| P8_18
+Green LED| P8_26
+Buzzer| P9_12
+LM35 Output| P9_39 / ADC AIN0
+EEPROM| I2C2 / "/dev/i2c-2"
+
+Hardware Safety Notes
+
+- BeagleBone Black GPIO uses 3.3 V logic.
+- ADC inputs must not exceed the board's 1.8 V ADC input limit.
+- Do not connect the DC motor directly to a GPIO pin.
+- Use the L298N motor driver for motor power and direction control.
+- Use current-limiting resistors for LEDs.
+- Use an appropriate driver circuit for the buzzer if required.
+- Verify common ground, supply voltage, and sensor output levels before powering the board.
+
+Complete Hardware Setup
+
+Add an actual photograph of the complete BeagleBone Black, motor driver, sensors, motor, and alert components.
+
+🐧 Yocto Linux Integration
+
+The project uses the Yocto Project to create a customized Linux image for BeagleBone Black.
+
+Platform Configuration
+
+Component| Version / Configuration
+Hardware| BeagleBone Black
+Yocto Release| Scarthgap
+Yocto Version| 5.0.18
+Linux Kernel| 6.6.21+git
+Custom Layer| "meta-industrial-monitor"
+Main Application| Embedded C
+Build System| BitBake
+Init System| systemd
+GPIO Interface| libgpiod
+ADC Interface| Linux IIO
+EEPROM Interface| Linux I2C
+Remote Access| Dropbear SSH
+
+Custom Yocto Layer
+
+The project includes a custom Yocto layer named:
+
+meta-industrial-monitor
+
+The layer contains recipes for:
+
+- Industrial motor application.
+- Custom Linux image.
+- USB networking support.
+- Kernel configuration and ADC enablement.
+
+Yocto Layer Structure
+
+meta-industrial-monitor/
 │
-├── README.md
-├── .gitignore
+├── conf/
+│   └── layer.conf
 │
-├── main.c
-├── app.c
-├── app.h
-├── adc.c
-├── adc.h
-├── alarm.c
-├── alarm.h
-├── brightness.c
-├── brightness.h
-├── config.c
-├── config.h
-├── config_storage.c
-├── config_storage.h
-├── date_utils.c
-├── date_utils.h
-├── delay.c
-├── delay.h
-├── eeprom.c
-├── eeprom.h
-├── eint.c
-├── eint.h
-├── event_logger.c
-├── event_logger.h
-├── fault.c
-├── fault.h
-├── i2c.c
-├── i2c.h
-├── kpm.c
-├── kpm.h
-├── lcd.c
-├── lcd.h
-├── led.c
-├── led.h
-├── motion.c
-├── motion.h
-├── pin_connect_block.c
-├── pin_connect_block.h
-├── pwm.c
-├── pwm.h
-├── rtc.c
-├── rtc.h
-├── scheduler.c
-├── scheduler.h
-├── soft_uart.c
-├── soft_uart.h
-├── spi_shift.c
-├── spi_shift.h
-├── streetlight.c
-├── streetlight.h
-├── timer.c
-├── timer.h
-├── uart_monitor.c
-├── uart_monitor.h
-├── ui_mannager.c
-├── ui_mannager.h
-├── zone_light_spi.c
-├── zone_light_spi.h
+├── recipes-connectivity/
+│   └── bbb-usb-ssh/
+│       ├── bbb-usb-ssh_1.0.bb
+│       └── files/
+│           ├── setup-usb-ssh.sh
+│           └── bbb-usb-ssh.service
 │
-├── adc_defines.h
-├── defines.h
-├── kpm_defines.h
-├── lcd_defines.h
-├── i2c_defines.h
-├── pin_fun_defines.h
-├── types.h
-├── britness.h
+├── recipes-core/
+│   └── images/
+│       └── industrial-monitor-image.bb
 │
-├── Startup.s
-├── Smart_Street_Light.lnp
-├── Smart_Street_Light.sct
-├── Smart_Street_Light.uvproj
-├── Street_Light.lnp
-├── Street_Light.sct
+├── recipes-industrial/
+│   └── industrial-monitor/
+│       ├── industrial-monitor_1.0.bb
+│       └── files/
+│           └── industrial-monitor/
+│               ├── include/
+│               │   ├── alert_manager.h
+│               │   ├── config.h
+│               │   ├── eeprom_storage.h
+│               │   ├── gpio_hal.h
+│               │   ├── logger.h
+│               │   ├── motor_control.h
+│               │   ├── safety_manager.h
+│               │   └── temperature_monitor.h
+│               │
+│               ├── src/
+│               │   ├── alert_manager.c
+│               │   ├── config.c
+│               │   ├── eeprom_storage.c
+│               │   ├── gpio_hal.c
+│               │   ├── logger.c
+│               │   ├── main.c
+│               │   ├── motor_control.c
+│               │   ├── safety_manager.c
+│               │   └── temperature_monitor.c
+│               │
+│               ├── industrial-monitor.conf
+│               ├── Makefile
+│               ├── README.md
+│               └── systemd/
+│                   └── industrial-monitor.service
 │
-├── proteus_simulation/
-│   ├── mini_project.pdsprj
-│   └── Street_Light.hex
-│
-├── smart_streetlight_mqtt/
-│   └── smart_streetlight_mqtt.ino
-│
-└── mqtt_dashboard/
-    └── ecolight.html
-```
+└── recipes-kernel/
+    └── linux/
+        ├── linux-yocto_%.bbappend
+        └── linux-yocto/
+            └── files/
+                ├── 0001-am335x-enable-adc0.patch
+                ├── lm35-adc.cfg
+                ├── usb-configfs-gadget.cfg
+                └── usb-gadget.cfg
 
-## 🧰 Keil Project Files
+The kernel append configuration includes the ADC patch and selected kernel configuration files. Confirm each configuration file is included in the recipe's "SRC_URI" before describing it as applied.
 
-| File | Description |
-|---|---|
-| [Smart_Street_Light.uvproj](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.uvproj) | Keil project |
-| [Smart_Street_Light.lnp](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.lnp) | Linker input |
-| [Smart_Street_Light.sct](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Smart_Street_Light.sct) | Scatter file |
-| [Street_Light.lnp](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Street_Light.lnp) | Linker input |
-| [Street_Light.sct](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Street_Light.sct) | Scatter file |
-| [Startup.s](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/Startup.s) | Startup assembly |
+💻 Embedded C Firmware Modules
 
-Keil may also generate intermediate files such as `.crf` and `.d`.
+The application is divided into multiple modules to separate motor control, sensor monitoring, safety logic, alerts, and storage.
 
-## 🚀 How to Run the Project
+Main Application and Control
 
-### Step 1: Clone the Repository
+File| Responsibility
+"main.c"| Main application entry point
+"motor_control.c"| Motor direction and stop control
+"gpio_hal.c"| GPIO hardware abstraction
+"safety_manager.c"| Safety-condition evaluation
 
-```bash
-git clone https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR.git
-```
+Sensor Monitoring
 
-### Step 2: Open Proteus Simulation
+File| Responsibility
+"temperature_monitor.c"| LM35 temperature monitoring
+"gpio_hal.c"| Digital sensor input handling
 
-Open:
+Alert and Storage
 
-```text
-proteus_simulation/mini_project.pdsprj
-```
+File| Responsibility
+"alert_manager.c"| LED and buzzer management
+"eeprom_storage.c"| EEPROM read/write operations
+"logger.c"| Application logging
+"config.c"| Configuration handling
 
-### Step 3: Configure LPC2129 HEX File
+Supporting Header Files
 
-Select:
+Header File| Responsibility
+"config.h"| Configuration declarations
+"gpio_hal.h"| GPIO interface declarations
+"motor_control.h"| Motor control declarations
+"safety_manager.h"| Safety manager declarations
+"temperature_monitor.h"| Temperature monitoring declarations
+"alert_manager.h"| Alert manager declarations
+"eeprom_storage.h"| EEPROM storage declarations
+"logger.h"| Logging declarations
 
-```text
-proteus_simulation/Street_Light.hex
-```
+🔧 systemd Service Management
 
-Configure it as the LPC2129 program file in Proteus.
+The industrial motor application is integrated with systemd.
 
-### Step 4: Configure Serial Communication
+The service starts the application automatically during system startup.
 
-- Configure COMPIM.
-- Select the appropriate COM port.
-- Set baud rate to 9600.
-- Configure 8 data bits, no parity, and 1 stop bit (8N1).
+Application Service
 
-### Step 5: Configure ESP32
+[Unit]
+Description=Industrial Motor Monitoring Application
+After=multi-user.target
 
-Open:
+[Service]
+ExecStart=/usr/bin/industrial-monitor
+Restart=on-failure
+RestartSec=2
+User=root
 
-[smart_streetlight_mqtt.ino](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/smart_streetlight_mqtt/smart_streetlight_mqtt.ino)
+[Install]
+WantedBy=multi-user.target
 
-Configure Wi-Fi credentials and upload using Arduino IDE.
+Useful Commands
 
-### Step 6: Start Simulation
+Check service status:
 
-Start Proteus and verify serial communication with ESP32.
+systemctl status industrial-monitor
 
-### Step 7: Open Live Dashboard
+Start service:
 
-[🌐 Open EcoLight Maestro Live IoT Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
+systemctl start industrial-monitor
 
-## 🔄 Circular Buffer Based Event Logging
+Stop service:
 
-The project includes a fixed-size circular buffer for event logging.
+systemctl stop industrial-monitor
 
-The event logger stores up to 10 operations.
+Restart service:
 
-When the buffer becomes full, new entries overwrite the oldest entries according to the circular-buffer mechanism.
+systemctl restart industrial-monitor
 
-### Circular Buffer Concept
+View application logs:
 
-```mermaid
-flowchart LR
-    A[Entry 1] --> B[Entry 2]
-    B --> C[Entry 3]
-    C --> D[...]
-    D --> E[Entry 10]
-    E -->|Wrap Around| A
-```
+journalctl -u industrial-monitor -f
 
-### Advantages
+🌐 USB ECM Networking and SSH
 
-- Fixed memory allocation.
-- Efficient event storage.
-- No dynamic memory allocation required.
-- Supports continuous event logging.
-- Reuses memory through wrap-around indexing.
+The project includes USB ECM gadget networking for communication between the BeagleBone Black and the development computer.
 
-### Related Firmware Files
+Network Configuration
 
-- [event_logger.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.c)
-- [event_logger.h](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/event_logger.h)
-- [ui_mannager.c](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/ui_mannager.c)
-
-## 🎥 Project Demonstration
-
-<details>
-<summary><b>▶️ Click here to watch the short EcoLight Maestro project video</b></summary>
-
-[▶️ Watch Short Project Demonstration](https://github.com/user-attachments/assets/dc815a2c-ce4e-4d2b-80aa-f868e73bf7fb)
-
-</details>
-
-<details>
-<summary><b>▶️ Click here to watch the complete 18-minute project demonstration</b></summary>
-
-[▶️ Watch Full Project Demonstration on YouTube](https://youtu.be/20IpW8f-O2k?si=2OFNWbbGVFbVPNTW)
-
-</details>
-
-## 📸 Screenshots
-
-All screenshots are collapsed by default. Click each title to view its images.
-
-<details>
-<summary><b>🖥️ LCD Display</b></summary>
-
-![LCD Display](https://github.com/user-attachments/assets/6d65d8a5-a03b-4631-8d81-bf289c82f63f)
-
-</details>
-
-<details>
-<summary><b>🌐 Live IoT Dashboard – Desktop ADC Monitoring</b></summary>
-
-![Desktop ADC Monitoring](https://github.com/user-attachments/assets/a10d960f-0eda-4956-b947-1c2d21d055e9)
-
-</details>
-
-<details>
-<summary><b>💡 Four-Zone Brightness Monitoring</b></summary>
-
-![Four-Zone Brightness](https://github.com/user-attachments/assets/b5dac66a-4d4a-4710-b2e7-738390e8ad52)
-
-</details>
-
-<details>
-<summary><b>📊 Dashboard System Status</b></summary>
-
-![Dashboard Status 1](https://github.com/user-attachments/assets/add6213d-d0d0-4940-b395-608a62545e57)
-
-![Dashboard Status 2](https://github.com/user-attachments/assets/b80ec047-4d4a-4710-b2f7-461c99fe7afe)
-
-</details>
-
-<details>
-<summary><b>📱 Mobile Dashboard</b></summary>
-
-![Mobile Dashboard](https://github.com/user-attachments/assets/61332b94-6881-4190-a255-e95f2034e0c3)
-
-</details>
-
-<details>
-<summary><b>🌗 LDR Threshold Calibration</b></summary>
-
-![Threshold 1](https://github.com/user-attachments/assets/d0811755-f98a-4776-9d2b-188ef1177750)
-
-![Threshold 2](https://github.com/user-attachments/assets/a4db90a7-af34-4d83-b7a5-fc48aff8670e)
-
-![Threshold 3](https://github.com/user-attachments/assets/f396fafe-7af1-4f3f-801b-a928f9340e91)
-
-![Threshold 4](https://github.com/user-attachments/assets/a16340ba-d9da-4ada-b58f-880a2fd34091)
-
-![Threshold 5](https://github.com/user-attachments/assets/f74a2950-b195-405b-845e-75bcb9027d79)
-
-</details>
-
-<details>
-<summary><b>⏰ RTC Scheduling</b></summary>
-
-![RTC Scheduling 1](https://github.com/user-attachments/assets/84b06161-d378-4e3f-95e4-43db6a4e8738)
-
-![RTC Scheduling 2](https://github.com/user-attachments/assets/4dea5c05-1275-438e-912f-3c4a3f9c277c)
-
-</details>
-
-<details>
-<summary><b>🔐 Password Protection</b></summary>
-
-![Password Protection](https://github.com/user-attachments/assets/32448d1f-35ff-4fac-b4f9-898f8db3a4ce)
-
-</details>
-
-<details>
-<summary><b>⚙️ System Status and Configuration – STS Menu</b></summary>
-
-![STS Menu 1](https://github.com/user-attachments/assets/1afde2b2-b917-47de-b241-cb3a01e365b4)
-
-![STS Menu 2](https://github.com/user-attachments/assets/5c0414e7-203c-44e0-be5b-37eb4d249cd2)
-
-![STS Menu 3](https://github.com/user-attachments/assets/8770d350-d47d-40e3-a205-d6334ba81c53)
-
-![STS Menu 4](https://github.com/user-attachments/assets/9476f195-f492-4026-a461-b63505580867)
-
-![STS Menu 5](https://github.com/user-attachments/assets/4a78c0b0-0d9b-4b52-b7cf-c2631fb8f031)
-
-</details>
-
-<details>
-<summary><b>🔬 Proteus Simulation</b></summary>
-
-![Proteus Simulation 1](https://github.com/user-attachments/assets/47634ea4-a6bb-4c2b-9b19-89fc44b859f2)
-
-![Proteus Simulation 2](https://github.com/user-attachments/assets/089ae81e-7430-4af6-8b6e-bc91f3b2c587)
-
-![Proteus Simulation 3](https://github.com/user-attachments/assets/a945f4b8-c595-40b0-a117-d6334ba81c53)
-
-</details>
-
-<details>
-<summary><b>🔄 Circular Buffer Event Logger</b></summary>
-
-![Circular Buffer 1](https://github.com/user-attachments/assets/88b5428d-3afb-4788-b4c3-a309514e07a1)
-
-![Circular Buffer 2](https://github.com/user-attachments/assets/c1e92a8b-3e0c-4d62-b57f-461c99fe7afe)
-
-![Circular Buffer 3](https://github.com/user-attachments/assets/bac57612-b22f-4d79-90b0-0bc564accd08)
-
-</details>
-
-## 🌐 Live IoT Dashboard
-
-The EcoLight Maestro dashboard provides browser-based monitoring of the streetlight system.
-
-It displays:
-
-- Live ADC readings.
-- Configured threshold values.
-- Four-zone brightness information.
-- System operating mode.
-- RTC scheduling information.
-- Motion status.
-- Fault and alarm information.
-
-[🌐 Open Live EcoLight Maestro Dashboard](https://keerthanatabjul-hub.github.io/Smart-Street-Light-RTC/mqtt_dashboard/ecolight.html)
-
-[📄 View Dashboard Source Code](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR/blob/main/mqtt_dashboard/ecolight.html)
-
-## 🔮 Future Enhancements
-
-- Secure MQTT communication using TLS.
-- MQTT authentication and private broker deployment.
-- Improved Wi-Fi reconnection and offline data buffering.
-- Historical telemetry storage and analytics.
-- Authenticated remote configuration.
-- Solar-powered streetlight integration.
-- GSM-based fault notifications.
-- Physical streetlight deployment and energy-saving measurements.
-
-## 🎯 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- ARM7 LPC2129 microcontroller programming.
-- Embedded C and modular firmware development.
-- ADC-based sensor interfacing.
-- RTC scheduling and time management.
-- PWM and timer-based control.
-- GPIO and external interrupt handling.
-- LCD and keypad interfacing.
-- SPI, I2C, and UART communication.
-- EEPROM-related storage.
-- Circular buffer implementation.
-- ESP32 Wi-Fi connectivity.
-- MQTT publish-subscribe communication.
-- HiveMQ integration.
-- HTML-based IoT dashboard development.
-- Proteus simulation and hardware-software integration.
-- Git and GitHub project management.
-
----
-
-## 👩‍💻 Developed By
-
-**Keerthana Tabjul**
-
-Embedded Systems | ARM7 | Embedded C | IoT | ESP32 | MQTT
-
-**GitHub Profile:** [keerthanatabjul-hub](https://github.com/keerthanatabjul-hub)
-
-**Project Repository:** [EcoLight Maestro – Smart Street Light RTC LDR](https://github.com/keerthanatabjul-hub/Smart-Street-Light-RTC-LDR)
-
-*Turning ideas into embedded solutions through code and hardware.*
+Parameter| Configuration
+USB Interface| "usb0"
+BeagleBone Black IP| "192.168.7.2"
+Host Peer IP| "192.168.7.1"
+Network Type| USB ECM
+Remote Access| Dropbear SSH
+
+SSH Connection
+
+ssh root@192.168.7.2
+
+The USB networking setup is managed through the "bbb-usb-ssh" recipe and its associated systemd service.
+
+Verify host-side USB networking and SSH connectivity on the actual setup.
+
+USB ECM Networking
+
+Add a screenshot showing the host-to-BeagleBone Black connection.
+
+🧪 Testing and Verification
+
+The following tests should be performed on the actual hardware.
+
+Test| Expected Result
+Yocto Boot| Custom Linux image boots successfully
+Application Startup| systemd starts the application
+Motor Forward| Motor rotates in forward direction
+Motor Reverse| Motor rotates in reverse direction
+Motor Stop| Motor stops
+IR Monitoring| Sensor state is detected
+Stall Protection| Configured stall condition stops the motor
+Flame Monitoring| Flame sensor input is detected
+Fire Protection| Configured flame fault triggers motor shutdown and alert
+LM35 Monitoring| Temperature is read through IIO
+Temperature Warning| Warning is generated at configured threshold
+Thermal Shutdown| Motor is stopped at configured shutdown threshold
+EEPROM Write| Supported data is stored
+EEPROM Read| Stored data is re
