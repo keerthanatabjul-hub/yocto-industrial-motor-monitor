@@ -20,7 +20,11 @@
 
 ## 🖼️ Project Visual Representation
 
-![Uploading Industrial Motor Guardian_ Smart Safety System.png…]()
+<p align="center">
+  <img src="docs/images/industrial-motor-guardian-overview.png"
+       alt="Industrial Motor Guardian - Project Visual Representation"
+       width="850">
+</p>
 
 
 *Overall project representation showing the BeagleBone Black, motor driver, DC motor, sensors, monitoring application, and safety indication components.*
