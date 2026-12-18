@@ -1866,3 +1866,6 @@ Embedded Software Engineer
 **Industrial Motor Monitoring | Embedded Linux | Hardware Integration**
 
 </div>
+## 📊 Programming Languages Used
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=keerthanatabjul-hub&repo=yocto-industrial-motor-monitor&layout=compact&theme=tokyonight&langs_count=8)
