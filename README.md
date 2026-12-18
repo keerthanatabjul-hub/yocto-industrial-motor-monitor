@@ -21,8 +21,7 @@
 
 ## 🖼️ Project Visual Representation
 
-![Industrial Motor Guardian - Smart Safety System](https://raw.githubusercontent.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/main/docs/images/industrial-motor-guardian-overview.png)
-
+<img width="1536" height="1024" alt="Industrial Motor Guardian_ Smart Safety System" src="https://github.com/user-attachments/assets/384288cf-da0d-408f-84a7-bd12bfa9ed59" />
 *Overall project representation showing the BeagleBone Black, motor driver, DC motor, sensors, monitoring application, and safety indication components.*
 
 ---
