@@ -1,13 +1,4 @@
-<h1 class="project-title">
-   .project-title {
-    text-align: center;
-    font-size: 32px;
-    font-weight: 700;
-    color: #1e3a5f;
-    letter-spacing: 1px;
-    margin: 20px auto;
-    padding: 12px 0;
-}
+<h1 align="center">
     ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
 </h1>
 <p align="center">
