@@ -1598,8 +1598,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 </details>
 
 
-## 3. IR Sensor – Normal Motor Operation (No Fault Detected)
-
+## 3. IR Sensor – Normal Motor Operation 
 <details>
 <summary>🔍 IR Sensor Monitoring – Motor Running Normally</summary>
 
@@ -1617,7 +1616,11 @@ When the expected IR sensor activity is detected within the configured monitorin
 
 ### Hardware Demonstration
 
-<img width="900" alt="IR Sensor Normal Motor Operation" src="https://github.com/user-attachments/assets/8ea5ee3f-319d-4f87-8364-0c96ed3c6c0d" />
+
+
+https://github.com/user-attachments/assets/b3c381c8-c906-4d24-9280-96f617bd7420
+
+
 
 *IR sensor monitoring during normal motor rotation, with no stall-related fault detected.*
 
