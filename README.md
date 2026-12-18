@@ -1688,7 +1688,7 @@ This project provides practical experience in:
 
 # 👨‍💻 Developer
 
-**Tabjul Bharath Kumar**
+**Tabjul Laxmi Keerthana**
 
 Embedded Software Engineer
 
