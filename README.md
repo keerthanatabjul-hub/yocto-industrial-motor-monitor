@@ -161,9 +161,9 @@ flowchart TB
 
 Add the architecture figure generated in this chat here:
 
-![Industrial Motor Monitoring System Architecture](docs/images/system-architecture.png)
 
 **Recommended image location:**
+<img width="1536" height="1024" alt="Industrial Motor Guardian_ Smart Safety System" src="https://github.com/user-attachments/assets/7883ddd4-8fd2-4f44-8839-5813de67f590" />
 
 ```text
 yocto-industrial-motor-monitor/
