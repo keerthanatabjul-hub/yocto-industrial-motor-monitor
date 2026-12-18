@@ -1,5 +1,15 @@
-# ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
-
+.project-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e3a5f;
+    letter-spacing: 1px;
+    margin: 20px auto;
+    padding: 12px 0;
+}
+<h1 class="project-title">
+   ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
+</h1>
 <p align="center">
   <img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
 </p>
