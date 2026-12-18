@@ -1597,6 +1597,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
+
 ## 3. IR Sensor – Normal Motor Operation (No Fault Detected)
 
 <details>
@@ -1628,6 +1629,11 @@ IR Sensor Status   : NORMAL
 Stall Condition    : NOT DETECTED
 Fault Status       : NO ERROR
 Motor Operation    : CONTINUING
+```
+
+*The status above is illustrative. Replace it with actual terminal output if these exact values are not displayed by your application.*
+
+</details>
 
 ## 4. Flame Sensor Monitoring
 
