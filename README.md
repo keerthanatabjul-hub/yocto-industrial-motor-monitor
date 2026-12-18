@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/yoctoproject/yocto-docs/master/documentation/figures/yocto-project.png" width="180" alt="Yocto Project">
+<img width="1060" height="572" alt="yocto_image" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
+
 
 # ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
 ---
