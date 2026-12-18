@@ -1705,13 +1705,17 @@ The following sections use example paths. Images will display after the correspo
 
 
 
-https://github.com/user-attachments/assets/995fe70d-018d-4a33-856e-d5f085caf000
+
+
+https://github.com/user-attachments/assets/2fd8011b-411b-4635-8253-f41a0da7e496
+
 
 
 
 *Recommended visual: Flame sensor hardware and its application input/status output.*
 
 ## 6. LM35 Temperature Monitoring
+
 
 **Image file:** `docs/images/lm35-temperature.png`
 
@@ -1722,8 +1726,11 @@ https://github.com/user-attachments/assets/995fe70d-018d-4a33-856e-d5f085caf000
 ## 7. EEPROM Output
 
 **Image file:** `docs/images/eeprom-output.png`
+EEPROM_values
+<img width="925" height="413" alt="eeprom_values" src="https://github.com/user-attachments/assets/f8821d0d-d496-4b11-8ab5-e9cad6455fca" />
+EEPROM_hardware
+<img width="720" height="1600" alt="eeprom_hw" src="https://github.com/user-attachments/assets/b85c2452-f51b-4f73-bdea-5525f8de40ca" />
 
-![EEPROM Output](docs/images/eeprom-output.png)
 
 *Recommended visual: I2C EEPROM detection and read/write verification output.*
 
