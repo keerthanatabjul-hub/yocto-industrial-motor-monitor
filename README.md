@@ -22,7 +22,8 @@
 
 <p align="center">
   <img src="docs/images/industrial-motor-guardian-overview.png"
-       alt="Industrial Motor Guardian - Project Visual Representation"
+       alt=![Uploading Industrial Motor Guardian_ Smart Safety System.png…]()
+
        width="850">
 </p>
 
