@@ -1878,6 +1878,7 @@ Embedded Software Engineer
 
 ## 📊 Programming Languages Used
 
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=keerthanatabjul-hub&repo=yocto-industrial-motor-monitor&layout=compact&theme=tokyonight&langs_count=8)
 ---
 
 <p align="center">
