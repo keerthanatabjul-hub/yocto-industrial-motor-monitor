@@ -1,29 +1,14 @@
-<div align="center">
-
-<img width="1060" height="572" alt="yocto_image" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
-
-
 # ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
----
-### BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd
 
-**A Linux-based industrial motor monitoring prototype featuring motor control, stall-related monitoring, flame detection, temperature monitoring, fault indication, and EEPROM data logging.**
+\<p align="center">
+&#x20; \<img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="[https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d](https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d)" />
+\</p>
 
-![Platform](https://img.shields.io/badge/Platform-BeagleBone%20Black-orange)
-![Yocto](https://img.shields.io/badge/Yocto-Scarthgap%205.0.18-blue)
-![Linux](https://img.shields.io/badge/Linux-Embedded%20Linux-black)
-![Language](https://img.shields.io/badge/Language-Embedded%20C-blue)
-![GPIO](https://img.shields.io/badge/GPIO-libgpiod-green)
-![I2C](https://img.shields.io/badge/Communication-I2C-yellow)
-![Service](https://img.shields.io/badge/Service-systemd-lightgrey)
+\<p align="center">   \<strong>BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd\</strong> \</p>
 
----
+\<p align="center">   A Linux-based industrial motor monitoring prototype featuring motor control, stall-related monitoring, flame detection, temperature monitoring, fault indication, and EEPROM data logging. \</p>
 
-## 🖼️ Project Visual Representation
-
-<img width="1536" height="1024" alt="Industrial Motor Guardian - Smart Safety System" src="https://github.com/user-attachments/assets/384288cf-da0d-408f-84a7-bd12bfa9ed59" />
-
-*Overall project representation showing the BeagleBone Black, motor driver, DC motor, sensors, monitoring application, and safety indication components.*
+\<p align="center">   \<img src="[https://img.shields.io/badge/Platform-BeagleBone%20Black-orange](https://img.shields.io/badge/Platform-BeagleBone%20Black-orange)" alt="Platform" />   \<img src="[https://img.shields.io/badge/Yocto-Scarthgap%205.0.18-blue](https://img.shields.io/badge/Yocto-Scarthgap%205.0.18-blue)" alt="Yocto" />   \<img src="[https://img.shields.io/badge/Linux-Embedded%20Linux-black](https://img.shields.io/badge/Linux-Embedded%20Linux-black)" alt="Linux" />   \<img src="[https://img.shields.io/badge/Language-Embedded%20C-blue](https://img.shields.io/badge/Language-Embedded%20C-blue)" alt="Language" />   \<img src="[https://img.shields.io/badge/GPIO-libgpiod-green](https://img.shields.io/badge/GPIO-libgpiod-green)" alt="GPIO" />   \<img src="[https://img.shields.io/badge/Communication-I2C-yellow](https://img.shields.io/badge/Communication-I2C-yellow)" alt="I2C" />   \<img src="[https://img.shields.io/badge/Service-systemd-lightgrey](https://img.shields.io/badge/Service-systemd-lightgrey)" alt="systemd" /> \</p>
 
 ---
 
@@ -65,7 +50,7 @@
 
 ---
 
-# 📌 Project Overview
+## 📌 Project Overview
 
 The **Yocto-Based Industrial Motor Monitoring and Safety System** is an Embedded Linux project developed using the BeagleBone Black platform.
 
@@ -83,6 +68,16 @@ The project uses the Yocto Project to build a customized Embedded Linux image fo
 
 The monitoring application is developed in Embedded C and uses Linux interfaces for hardware interaction.
 
+### 🖼️ Project Visual Representation
+
+\<p align="center">
+&#x20; \<img width="1100" alt="Industrial Motor Guardian - Smart Safety System" src="[https://github.com/user-attachments/assets/384288cf-da0d-408f-84a7-bd12bfa9ed59](https://github.com/user-attachments/assets/384288cf-da0d-408f-84a7-bd12bfa9ed59)" />
+\</p>
+
+\<p align="center">
+&#x20; \<em>Overall project representation showing the BeagleBone Black, motor driver, DC motor, sensors, monitoring application, and safety indication components.\</em>
+\</p>
+
 ### Main Technologies
 
 - **Yocto Project:** Custom Embedded Linux image generation.
@@ -96,7 +91,7 @@ The monitoring application is developed in Embedded C and uses Linux interfaces 
 
 ---
 
-# 🎯 Project Objectives
+## 🎯 Project Objectives
 
 1. Build a customized Linux image for BeagleBone Black using Yocto.
 2. Develop a modular Embedded C application.
@@ -112,30 +107,30 @@ The monitoring application is developed in Embedded C and uses Linux interfaces 
 
 ---
 
-# 🚀 Feature Summary
+## 🚀 Feature Summary
 
-| Feature | Description | Interface |
-|---|---|---|
-| Motor Control | Forward, reverse and stop operations | GPIO + L298N |
-| IR Monitoring | Monitor IR sensor for stall-related conditions | GPIO |
-| Flame Monitoring | Monitor flame sensor input | GPIO |
-| Temperature Monitoring | Read LM35 temperature data | ADC / Linux IIO |
-| Temperature Warning | Configured warning threshold at 60°C | Application logic |
-| Thermal Shutdown | Configured shutdown threshold at 75°C | Application logic |
-| EEPROM | I2C-based storage | I2C |
-| Green LED | Running indication | GPIO |
-| Red LED | Fault indication | GPIO |
-| Buzzer | Audible fault indication | GPIO |
-| CLI | User commands and status information | Terminal |
-| Automatic Startup | Application startup during Linux boot | systemd |
-| USB Networking | USB ECM network interface | USB / configfs |
-| SSH | Remote access using Dropbear | Ethernet |
+| Feature                | Description                                    | Interface         |
+| ---------------------- | ---------------------------------------------- | ----------------- |
+| Motor Control          | Forward, reverse and stop operations           | GPIO + L298N      |
+| IR Monitoring          | Monitor IR sensor for stall-related conditions | GPIO              |
+| Flame Monitoring       | Monitor flame sensor input                     | GPIO              |
+| Temperature Monitoring | Read LM35 temperature data                     | ADC / Linux IIO   |
+| Temperature Warning    | Configured warning threshold at 60°C           | Application logic |
+| Thermal Shutdown       | Configured shutdown threshold at 75°C          | Application logic |
+| EEPROM                 | I2C-based storage                              | I2C               |
+| Green LED              | Running indication                             | GPIO              |
+| Red LED                | Fault indication                               | GPIO              |
+| Buzzer                 | Audible fault indication                       | GPIO              |
+| CLI                    | User commands and status information           | Terminal          |
+| Automatic Startup      | Application startup during Linux boot          | systemd           |
+| USB Networking         | USB ECM network interface                      | USB / configfs    |
+| SSH                    | Remote access using Dropbear                   | Ethernet          |
 
 > **Implementation note:** This table describes the project's design and configured functionality. Actual hardware behavior, sensor calibration, EEPROM persistence, and fault responses should be verified on the target board before being described as validated.
 
 ---
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 The system is divided into hardware, Embedded Linux, hardware abstraction, application, and service layers.
 
@@ -167,9 +162,13 @@ flowchart TB
 
 ### 🖼️ Detailed Architecture Figure
 
-<img width="2856" height="1776" alt="Industrial Motor System Architecture" src="https://github.com/user-attachments/assets/2e750cad-33d9-4340-b08b-fdb81b55b03d" />
+\<p align="center">
+&#x20; \<img width="1100" alt="Industrial Motor System Architecture" src="[https://github.com/user-attachments/assets/2e750cad-33d9-4340-b08b-fdb81b55b03d](https://github.com/user-attachments/assets/2e750cad-33d9-4340-b08b-fdb81b55b03d)" />
+\</p>
 
-*Detailed architecture showing hardware interfaces, Embedded Linux application modules, motor control, monitoring, and safety components.*
+\<p align="center">
+&#x20; \<em>Detailed architecture showing hardware interfaces, Embedded Linux application modules, motor control, monitoring, and safety components.\</em>
+\</p>
 
 ### Architecture Explanation
 
@@ -195,7 +194,7 @@ systemd manages automatic application startup and service lifecycle.
 
 ---
 
-# ⚙️ Working Principle
+## ⚙️ Working Principle
 
 The application is designed to start automatically after Embedded Linux boots.
 
@@ -243,7 +242,7 @@ flowchart TD
 
 ---
 
-# 🔄 Motor Control
+## 🔄 Motor Control
 
 The DC motor is controlled using an L298N motor driver.
 
@@ -251,11 +250,11 @@ The BeagleBone Black GPIO pins provide control signals to the motor driver. The 
 
 ### Motor Control Signals
 
-| IN1 | IN2 | Motor Operation |
-|---|---|---|
-| HIGH | LOW | Forward |
-| LOW | HIGH | Reverse |
-| LOW | LOW | Stop / Coast |
+| IN1  | IN2  | Motor Operation                   |
+| ---- | ---- | --------------------------------- |
+| HIGH | LOW  | Forward                           |
+| LOW  | HIGH | Reverse                           |
+| LOW  | LOW  | Stop / Coast                      |
 | HIGH | HIGH | Driver-dependent braking behavior |
 
 The exact stop/braking behavior depends on the L298N wiring and enable configuration.
@@ -291,7 +290,7 @@ Start Reverse Operation
 
 ---
 
-# 🔍 IR-Based Motor Stall Monitoring
+## 🔍 IR-Based Motor Stall Monitoring
 
 An IR sensor is used to monitor a motor-related condition.
 
@@ -330,7 +329,7 @@ flowchart TD
 
 ---
 
-# 🔥 Flame Detection
+## 🔥 Flame Detection
 
 A flame sensor is connected to a BeagleBone Black GPIO input.
 
@@ -376,7 +375,7 @@ Its response must be checked under controlled conditions. The sensor should not 
 
 ---
 
-# 🌡️ Temperature Monitoring Using LM35
+## 🌡️ Temperature Monitoring Using LM35
 
 The LM35 temperature sensor provides an analog voltage proportional to temperature.
 
@@ -429,11 +428,11 @@ This is an illustrative calculation, not a measured project result.
 
 ### Temperature Thresholds
 
-| Condition | Temperature |
-|---|---:|
-| Normal operating range | Below 60°C |
-| Temperature warning | 60°C |
-| Thermal shutdown | 75°C |
+| Condition              | Temperature |
+| ---------------------- | ----------: |
+| Normal operating range |  Below 60°C |
+| Temperature warning    |        60°C |
+| Thermal shutdown       |        75°C |
 
 ### Temperature Monitoring Flow
 
@@ -459,13 +458,13 @@ temperature_sample_interval_ms=1000
 
 The configured sampling interval is 1000 milliseconds.
 
-**ADC safety:** The BeagleBone Black ADC input has a maximum voltage of 1.8 V. The LM35 output must be conditioned so that the ADC input never exceeds this limit.
+**ADC safety:** The BeagleBone Black ADC input has a maximum input voltage of 1.8 V. The LM35 output must be conditioned so that the ADC input never exceeds this limit.
 
 The ADC reference, raw-value range, channel mapping, and temperature conversion must be confirmed against the actual board configuration and hardware.
 
 ---
 
-# 💾 EEPROM Data Logging
+## 💾 EEPROM Data Logging
 
 An I2C EEPROM is used for storing system information.
 
@@ -480,12 +479,12 @@ eeprom_address=0x50
 
 ### Communication Details
 
-| Parameter | Value |
-|---|---|
-| Interface | I2C |
-| Linux device | `/dev/i2c-2` |
-| EEPROM address | `0x50` |
-| Device type | AT24Cxx family |
+| Parameter      | Value          |
+| -------------- | -------------- |
+| Interface      | I2C            |
+| Linux device   | `/dev/i2c-2`   |
+| EEPROM address | `0x50`         |
+| Device type    | AT24Cxx family |
 
 ### General EEPROM Operation
 
@@ -530,23 +529,23 @@ To demonstrate persistence, write a known value, read it back, reboot the board,
 
 ---
 
-# 🖥️ Command-Line Interface
+## 🖥️ Command-Line Interface
 
 The application provides a command-line interface for interacting with the motor monitoring system.
 
 ### Supported Commands
 
-| Command | Description |
-|---|---|
-| `forward` | Run motor in forward direction |
-| `reverse` | Run motor in reverse direction |
-| `stop` | Stop the motor |
-| `status` | Display system status |
-| `faults` | Display fault information |
-| `reset` | Reset application/system state as implemented |
+| Command        | Description                                         |
+| -------------- | --------------------------------------------------- |
+| `forward`      | Run motor in forward direction                      |
+| `reverse`      | Run motor in reverse direction                      |
+| `stop`         | Stop the motor                                      |
+| `status`       | Display system status                               |
+| `faults`       | Display fault information                           |
+| `reset`        | Reset application/system state as implemented       |
 | `clear-faults` | Clear faults when clearing conditions are satisfied |
-| `help` | Display available commands |
-| `quit` | Exit the CLI |
+| `help`         | Display available commands                          |
+| `quit`         | Exit the CLI                                        |
 
 ### Example Usage
 
@@ -594,20 +593,20 @@ industrial-monitor> quit
 
 ---
 
-# 🚨 LED and Buzzer Indications
+## 🚨 LED and Buzzer Indications
 
 LEDs and a buzzer provide local indications of system operating conditions.
 
 ### Intended Indication Table
 
-| System Condition | Green LED | Red LED | Buzzer |
-|---|---|---|---|
-| IDLE | OFF | OFF | OFF |
-| RUNNING | ON | OFF | OFF |
-| STALL_FAULT | OFF | ON | Slow beep |
-| FIRE_FAULT | OFF | ON | ON |
-| THERMAL_FAULT | OFF | ON | Fast beep |
-| TEMP_WARNING | As configured | As configured | As configured |
+| System Condition | Green LED     | Red LED       | Buzzer        |
+| ---------------- | ------------- | ------------- | ------------- |
+| IDLE             | OFF           | OFF           | OFF           |
+| RUNNING          | ON            | OFF           | OFF           |
+| STALL_FAULT      | OFF           | ON            | Slow beep     |
+| FIRE_FAULT       | OFF           | ON            | ON            |
+| THERMAL_FAULT    | OFF           | ON            | Fast beep     |
+| TEMP_WARNING     | As configured | As configured | As configured |
 
 The actual output behavior must be checked against `alert_manager.c` and `safety_manager.c`.
 
@@ -625,41 +624,41 @@ flowchart TD
 
 ---
 
-# 🔌 Hardware Requirements
+## 🔌 Hardware Requirements
 
-| Component | Purpose |
-|---|---|
-| BeagleBone Black | Main Embedded Linux controller |
-| L298N Motor Driver | DC motor control |
-| DC Motor | Motor under monitoring |
-| IR Sensor | Motor-related activity monitoring |
-| Flame Sensor | Flame-related input monitoring |
-| LM35 Temperature Sensor | Analog temperature measurement |
-| AT24Cxx EEPROM | Non-volatile I2C storage |
-| Red LED | Fault indication |
-| Green LED | Running indication |
-| Buzzer | Audible indication |
-| Power Supply | Motor and system power |
-| FTDI232 USB-to-UART | Serial console/debugging |
-| Jumper Wires | Hardware connections |
+| Component               | Purpose                           |
+| ----------------------- | --------------------------------- |
+| BeagleBone Black        | Main Embedded Linux controller    |
+| L298N Motor Driver      | DC motor control                  |
+| DC Motor                | Motor under monitoring            |
+| IR Sensor               | Motor-related activity monitoring |
+| Flame Sensor            | Flame-related input monitoring    |
+| LM35 Temperature Sensor | Analog temperature measurement    |
+| AT24Cxx EEPROM          | Non-volatile I2C storage          |
+| Red LED                 | Fault indication                  |
+| Green LED               | Running indication                |
+| Buzzer                  | Audible indication                |
+| Power Supply            | Motor and system power            |
+| FTDI232 USB-to-UART     | Serial console/debugging          |
+| Jumper Wires            | Hardware connections              |
 
 ---
 
-# 📍 GPIO and Peripheral Pin Mapping
+## 📍 GPIO and Peripheral Pin Mapping
 
 The following table represents the project's configured pin mapping.
 
-| Function | BeagleBone Black Pin | Interface |
-|---|---|---|
-| Motor IN1 | P8_12 | GPIO |
-| Motor IN2 | P8_14 | GPIO |
-| IR Sensor | P8_16 | GPIO |
-| Flame Sensor | P8_17 | GPIO |
-| Red LED | P8_18 | GPIO |
-| Green LED | P8_26 | GPIO |
-| Buzzer | P9_12 | GPIO |
-| LM35 Output | P9_39 / AIN0 | ADC |
-| EEPROM SDA/SCL | I2C2 | I2C |
+| Function       | BeagleBone Black Pin | Interface |
+| -------------- | -------------------- | --------- |
+| Motor IN1      | P8_12                | GPIO      |
+| Motor IN2      | P8_14                | GPIO      |
+| IR Sensor      | P8_16                | GPIO      |
+| Flame Sensor   | P8_17                | GPIO      |
+| Red LED        | P8_18                | GPIO      |
+| Green LED      | P8_26                | GPIO      |
+| Buzzer         | P9_12                | GPIO      |
+| LM35 Output    | P9_39 / AIN0         | ADC       |
+| EEPROM SDA/SCL | I2C2                 | I2C       |
 
 ### Important Pin Configuration Checks
 
@@ -676,7 +675,7 @@ The physical header pin and Linux GPIO line number are not interchangeable. Conf
 
 ---
 
-# ⚠️ Electrical Safety Considerations
+## ⚠️ Electrical Safety Considerations
 
 The BeagleBone Black uses 3.3 V GPIO logic and has ADC inputs with a maximum input voltage of 1.8 V.
 
@@ -698,21 +697,21 @@ This prototype is not a certified industrial safety controller.
 
 ---
 
-# 🧱 Software Architecture
+## 🧱 Software Architecture
 
 The application is divided into multiple modules to improve maintainability and separation of responsibilities.
 
-| Module | Responsibility |
-|---|---|
-| `main.c` | Application entry point and main control flow |
-| `gpio_hal.c` | GPIO hardware abstraction |
-| `motor_control.c` | Motor direction and stop control |
-| `safety_manager.c` | Safety conditions and fault evaluation |
-| `temperature_monitor.c` | LM35 ADC reading and temperature conversion |
-| `alert_manager.c` | LED and buzzer indication |
-| `eeprom_storage.c` | EEPROM access and storage |
-| `logger.c` | Application logging |
-| `config.c` | Configuration loading and handling |
+| Module                  | Responsibility                                |
+| ----------------------- | --------------------------------------------- |
+| `main.c`                | Application entry point and main control flow |
+| `gpio_hal.c`            | GPIO hardware abstraction                     |
+| `motor_control.c`       | Motor direction and stop control              |
+| `safety_manager.c`      | Safety conditions and fault evaluation        |
+| `temperature_monitor.c` | LM35 ADC reading and temperature conversion   |
+| `alert_manager.c`       | LED and buzzer indication                     |
+| `eeprom_storage.c`      | EEPROM access and storage                     |
+| `logger.c`              | Application logging                           |
+| `config.c`              | Configuration loading and handling            |
 
 ### Module Interaction
 
@@ -743,13 +742,13 @@ flowchart TD
 
 ---
 
-# 📂 Source Code Navigation
+## 📂 Source Code Navigation
 
 This section provides direct access to the project's Embedded C source files, header files, configuration files, and Yocto build metadata.
 
 Click a filename to open its corresponding file in GitHub.
 
-## 1. Embedded C Source Files
+### 1. Embedded C Source Files
 
 Location:
 
@@ -757,19 +756,19 @@ Location:
 meta-industrial-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/
 ```
 
-| Source File | Description |
-|---|---|
-| [main.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/main.c) | Main application entry point. Coordinates initialization, command handling, monitoring, and application execution. |
-| [motor_control.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/motor_control.c) | Handles motor forward, reverse, and stop operations using GPIO control signals. |
-| [gpio_hal.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/gpio_hal.c) | Provides the GPIO hardware abstraction layer. |
-| [safety_manager.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/safety_manager.c) | Evaluates safety conditions and coordinates fault handling. |
-| [temperature_monitor.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/temperature_monitor.c) | Reads temperature-related ADC information through Linux IIO. |
-| [alert_manager.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/alert_manager.c) | Manages LED and buzzer indications. |
-| [eeprom_storage.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/eeprom_storage.c) | Handles I2C EEPROM communication and storage operations. |
-| [logger.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/logger.c) | Provides application logging functionality. |
-| [config.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/config.c) | Handles application configuration loading and parameter management. |
+| Source File                                                                                                                                                                                                                     | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [main.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/main.c)                                     | Main application entry point. Coordinates initialization, command handling, monitoring, and application execution. |
+| [motor_control.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/motor_control.c)                   | Handles motor forward, reverse, and stop operations using GPIO control signals.                                    |
+| [gpio_hal.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/gpio_hal.c)                       | Provides the GPIO hardware abstraction layer.                                                                      |
+| [safety_manager.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/safety_manager.c)           | Evaluates safety conditions and coordinates fault handling.                                                        |
+| [temperature_monitor.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/temperature_monitor.c) | Reads temperature-related ADC information through Linux IIO.                                                       |
+| [alert_manager.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/alert_manager.c)             | Manages LED and buzzer indications.                                                                                |
+| [eeprom_storage.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/eeprom_storage.c)           | Handles I2C EEPROM communication and storage operations.                                                           |
+| [logger.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/logger.c)                           | Provides application logging functionality.                                                                        |
+| [config.c](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/src/config.c)                           | Handles application configuration loading and parameter management.                                                |
 
-## 2. Header Files
+### 2. Header Files
 
 Location:
 
@@ -777,58 +776,58 @@ Location:
 meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/
 ```
 
-| Header File | Description |
-|---|---|
-| [Header directory](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/tree/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include) | Open the complete header directory. |
-| [alert_manager.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/alert_manager.h) | LED and buzzer management interfaces. |
-| [config.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/config.h) | Configuration structures and parameters. |
-| [eeprom_storage.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/eeprom_storage.h) | EEPROM storage interfaces. |
-| [gpio_hal.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/gpio_hal.h) | GPIO abstraction interfaces. |
-| [logger.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/logger.h) | Logging interfaces. |
-| [motor_control.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/motor_control.h) | Motor control interfaces. |
-| [safety_manager.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/safety_manager.h) | Safety manager and fault interfaces. |
-| [temperature_monitor.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/temperature_monitor.h) | Temperature monitoring interfaces. |
+| Header File                                                                                                                                                                                                                         | Description                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [Header directory](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/tree/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include)                            | Open the complete header directory.      |
+| [alert_manager.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/alert_manager.h)             | LED and buzzer management interfaces.    |
+| [config.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/config.h)                           | Configuration structures and parameters. |
+| [eeprom_storage.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/eeprom_storage.h)           | EEPROM storage interfaces.               |
+| [gpio_hal.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/gpio_hal.h)                       | GPIO abstraction interfaces.             |
+| [logger.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/logger.h)                           | Logging interfaces.                      |
+| [motor_control.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/motor_control.h)             | Motor control interfaces.                |
+| [safety_manager.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/safety_manager.h)           | Safety manager and fault interfaces.     |
+| [temperature_monitor.h](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/include/temperature_monitor.h) | Temperature monitoring interfaces.       |
 
-## 3. Application Configuration and Build Files
+### 3. Application Configuration and Build Files
 
-| File | Description |
-|---|---|
-| [industrial-monitor.conf](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/industrial-monitor.conf) | Runtime configuration. |
-| [Makefile](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/Makefile) | Compilation rules and build targets. |
-| [Application README](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/README.md) | Application-level documentation. |
-| [industrial-monitor.service](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/systemd/industrial-monitor.service) | systemd service definition. |
+| File                                                                                                                                                                                                                                          | Description                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [industrial-monitor.conf](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/industrial-monitor.conf)               | Runtime configuration.               |
+| [Makefile](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/Makefile)                                             | Compilation rules and build targets. |
+| [Application README](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/README.md)                                  | Application-level documentation.     |
+| [industrial-monitor.service](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/files/industrial-monitor/systemd/industrial-monitor.service) | systemd service definition.          |
 
-## 4. Yocto Layer and BitBake Recipes
+### 4. Yocto Layer and BitBake Recipes
 
-| File | Description |
-|---|---|
-| [layer.conf](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/conf/layer.conf) | Custom layer metadata. |
-| [industrial-monitor_1.0.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-industrial/industrial-monitor/industrial-monitor_1.0.bb) | Application BitBake recipe. |
-| [industrial-monitor-image.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-core/images/industrial-monitor-image.bb) | Custom Yocto image recipe. |
-| [bbb-usb-ssh_1.0.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-connectivity/bbb-usb-ssh/bbb-usb-ssh_1.0.bb) | USB networking recipe. |
+| File                                                                                                                                                                                                       | Description                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| [layer.conf](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/conf/layer.conf)                                                                      | Custom layer metadata.      |
+| [industrial-monitor_1.0.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-industrial/industrial-monitor/industrial-monitor_1.0.bb) | Application BitBake recipe. |
+| [industrial-monitor-image.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-core/images/industrial-monitor-image.bb)               | Custom Yocto image recipe.  |
+| [bbb-usb-ssh_1.0.bb](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-monitor/recipes-connectivity/bbb-usb-ssh/bbb-usb-ssh_1.0.bb)                          | USB networking recipe.      |
 
-## 5. USB Networking Files
+### 5. USB Networking Files
 
-| File | Description |
-|---|---|
-| [setup-usb-ssh.sh](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-connectivity/bbb-usb-ssh/files/setup-usb-ssh.sh) | USB ECM networking setup script. |
+| File                                                                                                                                                                                            | Description                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [setup-usb-ssh.sh](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-connectivity/bbb-usb-ssh/files/setup-usb-ssh.sh)       | USB ECM networking setup script.          |
 | [bbb-usb-ssh.service](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-connectivity/bbb-usb-ssh/files/bbb-usb-ssh.service) | systemd service for USB networking setup. |
 
-## 6. Linux Kernel Configuration and Device Tree
+### 6. Linux Kernel Configuration and Device Tree
 
-| File | Description |
-|---|---|
-| [Linux kernel recipe directory](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/tree/main/meta-industrial-motor-monitor/recipes-kernel/linux) | Kernel append recipe and configuration files. |
+| File                                                                                                                                                                                                                | Description                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [Linux kernel recipe directory](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/tree/main/meta-industrial-motor-monitor/recipes-kernel/linux)                                                 | Kernel append recipe and configuration files.     |
 | [0001-am335x-enable-adc0.patch](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/0001-am335x-enable-adc0.patch) | Device-tree patch intended to enable ADC support. |
-| [lm35-adc.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/lm35-adc.cfg) | ADC-related kernel configuration fragment. |
-| [usb-configfs-gadget.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/usb-configfs-gadget.cfg) | USB configfs gadget configuration fragment. |
-| [usb-gadget.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/usb-gadget.cfg) | Additional USB gadget configuration file. |
+| [lm35-adc.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/lm35-adc.cfg)                                   | ADC-related kernel configuration fragment.        |
+| [usb-configfs-gadget.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/usb-configfs-gadget.cfg)             | USB configfs gadget configuration fragment.       |
+| [usb-gadget.cfg](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/blob/main/meta-industrial-motor-monitor/recipes-kernel/linux/linux-yocto/files/usb-gadget.cfg)                               | Additional USB gadget configuration file.         |
 
 > **Note:** These descriptions explain the intended responsibilities based on the project file structure. Check the source implementation and recipe contents for exact behavior. A file is not necessarily included in the final image or kernel unless the corresponding recipe references it.
 
 ---
 
-# 📁 Project Directory Structure
+## 📁 Project Directory Structure
 
 ```text
 yocto-industrial-motor-monitor/
@@ -905,23 +904,23 @@ yocto-industrial-motor-monitor/
 
 ---
 
-# 🐧 Yocto Project Setup
+## 🐧 Yocto Project Setup
 
 The project uses the Yocto Project with the Poky Scarthgap release.
 
 ### Development Environment
 
-| Component | Version / Platform |
-|---|---|
-| Host OS | Ubuntu Linux |
-| Yocto Distribution | Poky |
-| Yocto Release | Scarthgap |
-| Yocto Version | 5.0.18 |
-| Target Board | BeagleBone Black |
-| Linux Kernel | 6.6.21+git |
-| Application Language | Embedded C |
-| Build System | BitBake |
-| Init System | systemd |
+| Component            | Version / Platform |
+| -------------------- | ------------------ |
+| Host OS              | Ubuntu Linux       |
+| Yocto Distribution   | Poky               |
+| Yocto Release        | Scarthgap          |
+| Yocto Version        | 5.0.18             |
+| Target Board         | BeagleBone Black   |
+| Linux Kernel         | 6.6.21+git         |
+| Application Language | Embedded C         |
+| Build System         | BitBake            |
+| Init System          | systemd            |
 
 ### Clone Poky
 
@@ -977,7 +976,7 @@ bitbake-layers show-layers
 
 ---
 
-# 🛠️ Build Instructions
+## 🛠️ Build Instructions
 
 ### Step 1: Initialize the Yocto Build Environment
 
@@ -1041,7 +1040,7 @@ The generated image location depends on the selected machine and image configura
 
 ---
 
-# 📦 Deploying the Image
+## 📦 Deploying the Image
 
 After a successful build, locate the generated image under:
 
@@ -1067,7 +1066,7 @@ The exact output filename depends on the selected machine and image configuratio
 
 ---
 
-# 🧩 Custom Yocto Layer and Recipe Structure
+## 🧩 Custom Yocto Layer and Recipe Structure
 
 The custom layer contains recipes for the application, image, USB networking, and kernel configuration.
 
@@ -1158,7 +1157,7 @@ The actual files included in a recipe are determined by its `SRC_URI`.
 
 ---
 
-# ⚙️ Application Configuration
+## ⚙️ Application Configuration
 
 The application configuration file is:
 
@@ -1196,26 +1195,26 @@ maximum_rpm=1800
 
 ### Configuration Explanation
 
-| Parameter | Value | Purpose |
-|---|---:|---|
-| `ir_stall_timeout_ms` | 3000 | IR monitoring timeout |
-| `direction_change_delay_ms` | 300 | Delay between direction changes |
-| `flame_active_level` | 0 | Active-low flame sensor configuration |
-| `temperature_warning_c` | 60 | Temperature warning threshold |
-| `temperature_shutdown_c` | 75 | Thermal shutdown threshold |
-| `temperature_sample_interval_ms` | 1000 | Temperature sampling interval |
-| `adc_reference_mv` | 1800 | Configured ADC reference |
-| `adc_max_raw` | 4095 | Configured ADC maximum raw value |
-| `eeprom_device` | `/dev/i2c-2` | EEPROM I2C device |
-| `eeprom_address` | `0x50` | EEPROM I2C address |
-| `minimum_rpm` | 300 | Reserved for future RPM enhancement |
-| `maximum_rpm` | 1800 | Reserved for future RPM enhancement |
+| Parameter                        |        Value | Purpose                               |
+| -------------------------------- | -----------: | ------------------------------------- |
+| `ir_stall_timeout_ms`            |         3000 | IR monitoring timeout                 |
+| `direction_change_delay_ms`      |          300 | Delay between direction changes       |
+| `flame_active_level`             |            0 | Active-low flame sensor configuration |
+| `temperature_warning_c`          |           60 | Temperature warning threshold         |
+| `temperature_shutdown_c`         |           75 | Thermal shutdown threshold            |
+| `temperature_sample_interval_ms` |         1000 | Temperature sampling interval         |
+| `adc_reference_mv`               |         1800 | Configured ADC reference              |
+| `adc_max_raw`                    |         4095 | Configured ADC maximum raw value      |
+| `eeprom_device`                  | `/dev/i2c-2` | EEPROM I2C device                     |
+| `eeprom_address`                 |       `0x50` | EEPROM I2C address                    |
+| `minimum_rpm`                    |          300 | Reserved for future RPM enhancement   |
+| `maximum_rpm`                    |         1800 | Reserved for future RPM enhancement   |
 
 **RPM note:** The minimum and maximum RPM values are reserved configuration values for a possible future enhancement. They do not establish that RPM feedback or closed-loop speed control is currently implemented.
 
 ---
 
-# 🔁 systemd Service
+## 🔁 systemd Service
 
 The industrial monitoring application is configured to run as a systemd service.
 
@@ -1244,15 +1243,15 @@ WantedBy=multi-user.target
 
 ### Service Explanation
 
-| Parameter | Description |
-|---|---|
-| `Description` | Identifies the service |
-| `After` | Defines service startup ordering |
-| `ExecStart` | Application executable |
-| `Restart=on-failure` | Restarts the service after failure |
-| `RestartSec=2` | Waits two seconds before restart |
-| `User=root` | Runs the service with root privileges |
-| `WantedBy` | Enables startup through the selected target |
+| Parameter            | Description                                 |
+| -------------------- | ------------------------------------------- |
+| `Description`        | Identifies the service                      |
+| `After`              | Defines service startup ordering            |
+| `ExecStart`          | Application executable                      |
+| `Restart=on-failure` | Restarts the service after failure          |
+| `RestartSec=2`       | Waits two seconds before restart            |
+| `User=root`          | Runs the service with root privileges       |
+| `WantedBy`           | Enables startup through the selected target |
 
 ### Useful systemd Commands
 
@@ -1306,7 +1305,7 @@ journalctl -u industrial-monitor -f
 
 ---
 
-# 🌐 USB ECM Networking and SSH
+## 🌐 USB ECM Networking and SSH
 
 The project includes USB Ethernet networking support using the USB ECM gadget interface.
 
@@ -1318,10 +1317,10 @@ usb0
 
 ### Intended Network Configuration
 
-| Device | IP Address |
-|---|---|
+| Device           | IP Address       |
+| ---------------- | ---------------- |
 | BeagleBone Black | `192.168.7.2/24` |
-| Host computer | `192.168.7.1/24` |
+| Host computer    | `192.168.7.1/24` |
 
 The addresses must be configured and verified on both devices.
 
@@ -1399,30 +1398,30 @@ systemctl status bbb-usb-ssh
 
 ---
 
-# 🧪 Testing and Verification
+## 🧪 Testing and Verification
 
 The following is a verification checklist for testing the project. It is not a claim that every test has already passed.
 
-| Test ID | Test Scenario | Expected Result |
-|---|---|---|
-| TC01 | Power ON the board | Linux boots successfully |
-| TC02 | Application startup | systemd starts application |
-| TC03 | Execute `status` | Application displays status |
-| TC04 | Execute `forward` | Motor runs forward |
-| TC05 | Execute `reverse` | Motor runs in reverse |
-| TC06 | Execute `stop` | Motor stops |
-| TC07 | Trigger IR monitoring condition | Stall-related logic responds as configured |
-| TC08 | Activate flame sensor | Flame-related fault logic responds |
-| TC09 | Increase temperature to warning range | Temperature warning is generated |
-| TC10 | Increase temperature to shutdown threshold | Thermal fault logic is triggered |
-| TC11 | Check red LED | Fault indication works |
-| TC12 | Check green LED | Running indication works |
-| TC13 | Check buzzer | Configured audible indication works |
-| TC14 | Read EEPROM | EEPROM communication works |
-| TC15 | Store and read back EEPROM data | Data integrity is verified |
-| TC16 | Reboot the board | Application starts automatically |
-| TC17 | Check USB ECM | `usb0` interface is configured |
-| TC18 | Check SSH | Remote login works |
+| Test ID | Test Scenario                              | Expected Result                            |
+| ------- | ------------------------------------------ | ------------------------------------------ |
+| TC01    | Power ON the board                         | Linux boots successfully                   |
+| TC02    | Application startup                        | systemd starts application                 |
+| TC03    | Execute `status`                           | Application displays status                |
+| TC04    | Execute `forward`                          | Motor runs forward                         |
+| TC05    | Execute `reverse`                          | Motor runs in reverse                      |
+| TC06    | Execute `stop`                             | Motor stops                                |
+| TC07    | Trigger IR monitoring condition            | Stall-related logic responds as configured |
+| TC08    | Activate flame sensor                      | Flame-related fault logic responds         |
+| TC09    | Increase temperature to warning range      | Temperature warning is generated           |
+| TC10    | Increase temperature to shutdown threshold | Thermal fault logic is triggered           |
+| TC11    | Check red LED                              | Fault indication works                     |
+| TC12    | Check green LED                            | Running indication works                   |
+| TC13    | Check buzzer                               | Configured audible indication works        |
+| TC14    | Read EEPROM                                | EEPROM communication works                 |
+| TC15    | Store and read back EEPROM data            | Data integrity is verified                 |
+| TC16    | Reboot the board                           | Application starts automatically           |
+| TC17    | Check USB ECM                              | `usb0` interface is configured             |
+| TC18    | Check SSH                                  | Remote login works                         |
 
 ### Recommended Verification Commands
 
@@ -1476,7 +1475,7 @@ ip addr show
 
 ---
 
-# 🛠️ Troubleshooting
+## 🛠️ Troubleshooting
 
 ### 1. Application Does Not Start
 
@@ -1549,64 +1548,64 @@ Check the kernel gadget configuration and inspect the setup script logs.
 
 ---
 
-# 🧰 Tools and Technologies
+## 🧰 Tools and Technologies
 
-| Category | Technology |
-|---|---|
-| Target Hardware | BeagleBone Black |
-| Host OS | Ubuntu Linux |
-| Embedded OS | Yocto Embedded Linux |
-| Yocto Release | Scarthgap |
-| Build System | BitBake |
-| Programming Language | Embedded C |
-| Kernel | Linux 6.6.21+git |
-| GPIO | libgpiod |
-| ADC | Linux IIO |
-| Communication | I2C |
-| Storage | AT24Cxx EEPROM |
-| Motor Driver | L298N |
-| Init System | systemd |
-| Remote Access | Dropbear SSH |
-| USB Networking | USB ECM / configfs |
-| Debugging | FTDI232 USB-to-UART |
-| Build Tool | Make |
+| Category             | Technology           |
+| -------------------- | -------------------- |
+| Target Hardware      | BeagleBone Black     |
+| Host OS              | Ubuntu Linux         |
+| Embedded OS          | Yocto Embedded Linux |
+| Yocto Release        | Scarthgap            |
+| Build System         | BitBake              |
+| Programming Language | Embedded C           |
+| Kernel               | Linux 6.6.21+git     |
+| GPIO                 | libgpiod             |
+| ADC                  | Linux IIO            |
+| Communication        | I2C                  |
+| Storage              | AT24Cxx EEPROM       |
+| Motor Driver         | L298N                |
+| Init System          | systemd              |
+| Remote Access        | Dropbear SSH         |
+| USB Networking       | USB ECM / configfs   |
+| Debugging            | FTDI232 USB-to-UART  |
+| Build Tool           | Make                 |
 
 ---
 
-# 📸 Screenshots and Demonstration
+## 📸 Screenshots and Demonstration
 
 The following screenshots and videos demonstrate different aspects of the Industrial Motor Monitoring and Safety System.
 
 Each section is collapsed by default. Click a heading to expand and view its screenshot or demonstration.
 
-## 1. Application Status
+### 1. Application Status
 
-<details>
-<summary>📊 Application Status Dashboard</summary>
+\<details>
+\<summary>📊 Application Status Dashboard\</summary>
 
-<img width="720" alt="Application Status" src="https://github.com/user-attachments/assets/6d3271fc-0ccb-4d5d-b884-2cf98768881a" />
+\<img width="720" alt="Application Status" src="[https://github.com/user-attachments/assets/6d3271fc-0ccb-4d5d-b884-2cf98768881a](https://github.com/user-attachments/assets/6d3271fc-0ccb-4d5d-b884-2cf98768881a)" />
 
 *Terminal output showing application startup, sensor readings, fault counters, configuration, and system status.*
 
-</details>
+\</details>
 
-## 2. Motor Operation
+### 2. Motor Operation
 
-<details>
-<summary>⚙️ Motor Control and Operation</summary>
+\<details>
+\<summary>⚙️ Motor Control and Operation\</summary>
 
-<img width="1080" alt="Motor Operations" src="https://github.com/user-attachments/assets/1a181887-fc25-4cea-ab9a-d1492df48a5f" />
+\<img width="1080" alt="Motor Operations" src="[https://github.com/user-attachments/assets/1a181887-fc25-4cea-ab9a-d1492df48a5f](https://github.com/user-attachments/assets/1a181887-fc25-4cea-ab9a-d1492df48a5f)" />
 
 *BeagleBone Black connected to the L298N motor driver and DC motor.*
 
-</details>
+\</details>
 
+### 3. IR Sensor – Normal Motor Operation
 
-## 3. IR Sensor – Normal Motor Operation 
-<details>
-<summary>🔍 IR Sensor Monitoring – Motor Running Normally</summary>
+\<details>
+\<summary>🔍 IR Sensor Monitoring – Motor Running Normally\</summary>
 
-### Normal Operating Condition
+#### Normal Operating Condition
 
 In this demonstration, the DC motor is rotating while the IR sensor monitors motor-related activity.
 
@@ -1618,17 +1617,13 @@ When the expected IR sensor activity is detected within the configured monitorin
 - The green LED indicates normal motor operation, if configured.
 - The red LED and buzzer remain inactive.
 
-### Hardware Demonstration
+#### Hardware Demonstration
 
-
-
-https://github.com/user-attachments/assets/b3c381c8-c906-4d24-9280-96f617bd7420
-
-
+[https://github.com/user-attachments/assets/b3c381c8-c906-4d24-9280-96f617bd7420](https://github.com/user-attachments/assets/b3c381c8-c906-4d24-9280-96f617bd7420)
 
 *IR sensor monitoring during normal motor rotation, with no stall-related fault detected.*
 
-### Expected Application Status
+#### Expected Application Status
 
 ```text
 Motor Status       : RUNNING
@@ -1640,16 +1635,16 @@ Motor Operation    : CONTINUING
 
 *The status above is illustrative. Replace it with actual terminal output if these exact values are not displayed by your application.*
 
-</details>
+\</details>
 
-## 4. Flame Sensor Monitoring
+### 4. Flame Sensor Monitoring
 
-<details>
-<summary>🔥 Flame Sensor Detection</summary>
+\<details>
+\<summary>🔥 Flame Sensor Detection\</summary>
 
 **Flame Sensor Hardware and Status**
 
-<img width="889" alt="Flame Sensor" src="https://github.com/user-attachments/assets/c3ff3a69-5c43-4ffa-8bd4-1de813eaa679" />
+\<img width="889" alt="Flame Sensor" src="[https://github.com/user-attachments/assets/c3ff3a69-5c43-4ffa-8bd4-1de813eaa679](https://github.com/user-attachments/assets/c3ff3a69-5c43-4ffa-8bd4-1de813eaa679)" />
 
 **Flame Detection Demonstration**
 
@@ -1657,46 +1652,46 @@ Motor Operation    : CONTINUING
 
 *Flame sensor hardware and application input/status output.*
 
-</details>
+\</details>
 
-## 5. LM35 Temperature Monitoring
+### 5. LM35 Temperature Monitoring
 
-<details>
-<summary>🌡️ LM35 Temperature Monitoring</summary>
+\<details>
+\<summary>🌡️ LM35 Temperature Monitoring\</summary>
 
 **LM35 Values – Read/Write Verification**
 
-<img width="273" alt="LM35 Values" src="https://github.com/user-attachments/assets/39af721b-ffa2-4deb-917d-cd8e42587260" />
+\<img width="273" alt="LM35 Values" src="[https://github.com/user-attachments/assets/39af721b-ffa2-4deb-917d-cd8e42587260](https://github.com/user-attachments/assets/39af721b-ffa2-4deb-917d-cd8e42587260)" />
 
 **LM35 Hardware**
 
-<img width="760" alt="LM35 Hardware" src="https://github.com/user-attachments/assets/7db3d6dd-79e9-4e62-99bf-541068577e40" />
+\<img width="760" alt="LM35 Hardware" src="[https://github.com/user-attachments/assets/7db3d6dd-79e9-4e62-99bf-541068577e40](https://github.com/user-attachments/assets/7db3d6dd-79e9-4e62-99bf-541068577e40)" />
 
 *LM35 sensor wiring and terminal temperature readings.*
 
-</details>
+\</details>
 
-## 6. EEPROM Read/Write
+### 6. EEPROM Read/Write
 
-<details>
-<summary>💾 I2C EEPROM Read/Write Output and Hardware</summary>
+\<details>
+\<summary>💾 I2C EEPROM Read/Write Output and Hardware\</summary>
 
 **EEPROM Values – Read/Write Verification**
 
-<img width="776" alt="EEPROM Values" src="https://github.com/user-attachments/assets/f91463b5-6408-43a2-9384-49f288d169dc" />
+\<img width="776" alt="EEPROM Values" src="[https://github.com/user-attachments/assets/f91463b5-6408-43a2-9384-49f288d169dc](https://github.com/user-attachments/assets/f91463b5-6408-43a2-9384-49f288d169dc)" />
 
 **EEPROM Hardware**
 
-<img width="1276" alt="EEPROM Hardware" src="https://github.com/user-attachments/assets/2eba3e86-08b8-44e3-bfeb-117692d3cc91" />
+\<img width="1276" alt="EEPROM Hardware" src="[https://github.com/user-attachments/assets/2eba3e86-08b8-44e3-bfeb-117692d3cc91](https://github.com/user-attachments/assets/2eba3e86-08b8-44e3-bfeb-117692d3cc91)" />
 
 *EEPROM hardware and available read/write verification evidence.*
 
-</details>
+\</details>
 
-## 7. LED and Buzzer Indication
+### 7. LED and Buzzer Indication
 
-<details>
-<summary>🚨 LED and Buzzer Alerts</summary>
+\<details>
+\<summary>🚨 LED and Buzzer Alerts\</summary>
 
 **Buzzer Demonstration**
 
@@ -1704,65 +1699,65 @@ Motor Operation    : CONTINUING
 
 **Green LED**
 
-<img width="720" alt="Green LED" src="https://github.com/user-attachments/assets/824691f5-92eb-4799-8229-d35e6f4fe5fb" />
+\<img width="720" alt="Green LED" src="[https://github.com/user-attachments/assets/824691f5-92eb-4799-8229-d35e6f4fe5fb](https://github.com/user-attachments/assets/824691f5-92eb-4799-8229-d35e6f4fe5fb)" />
 
 **Red LED**
 
-<img width="445" alt="Red LED" src="https://github.com/user-attachments/assets/6fa0d1c8-4858-4511-a2ee-ce40bf8c76e7" />
+\<img width="445" alt="Red LED" src="[https://github.com/user-attachments/assets/6fa0d1c8-4858-4511-a2ee-ce40bf8c76e7](https://github.com/user-attachments/assets/6fa0d1c8-4858-4511-a2ee-ce40bf8c76e7)" />
 
 *Red and green LED indicators and buzzer hardware.*
 
-</details>
+\</details>
 
-## 8. Complete Hardware Setup and Connections
+### 8. Complete Hardware Setup and Connections
 
-<details>
-<summary>🔌 Complete Industrial Motor Hardware Setup and Wiring</summary>
+\<details>
+\<summary>🔌 Complete Industrial Motor Hardware Setup and Wiring\</summary>
 
 **Complete Hardware Setup**
 
-<img width="720" alt="Complete Hardware Setup" src="https://github.com/user-attachments/assets/d5fb063a-6c3f-4d98-8dfd-f17e16c6f79e" />
+\<img width="720" alt="Complete Hardware Setup" src="[https://github.com/user-attachments/assets/d5fb063a-6c3f-4d98-8dfd-f17e16c6f79e](https://github.com/user-attachments/assets/d5fb063a-6c3f-4d98-8dfd-f17e16c6f79e)" />
 
 **Hardware Wiring and Peripheral Connections**
 
-<img width="720" alt="Hardware Connections" src="https://github.com/user-attachments/assets/6704d377-48ae-4876-acaa-ab98f4649f94" />
+\<img width="720" alt="Hardware Connections" src="[https://github.com/user-attachments/assets/6704d377-48ae-4876-acaa-ab98f4649f94](https://github.com/user-attachments/assets/6704d377-48ae-4876-acaa-ab98f4649f94)" />
 
 *Complete hardware arrangement and close-up view of wiring and peripheral connections. If these two images show the same view, retain only the clearer photograph.*
 
-</details>
+\</details>
 
-## 9. Yocto Linux Boot
+### 9. Yocto Linux Boot
 
-<details>
-<summary>🐧 Yocto Linux Boot on BeagleBone Black</summary>
+\<details>
+\<summary>🐧 Yocto Linux Boot on BeagleBone Black\</summary>
 
 [▶️ Watch Yocto Linux Boot Demonstration](https://github.com/user-attachments/assets/280bb0e3-f68d-4383-a296-9a465e2c1541)
 
 *Serial console demonstration showing the customized Yocto Linux image booting on BeagleBone Black.*
 
-</details>
+\</details>
 
-## 10. USB ECM Networking
+### 10. USB ECM Networking
 
-<details>
-<summary>🌐 USB ECM Networking</summary>
+\<details>
+\<summary>🌐 USB ECM Networking\</summary>
 
-<img width="1032" alt="USB Networking" src="https://github.com/user-attachments/assets/dacbcd08-0be8-47d9-8bb8-f0df7fc3e625" />
+\<img width="1032" alt="USB Networking" src="[https://github.com/user-attachments/assets/dacbcd08-0be8-47d9-8bb8-f0df7fc3e625](https://github.com/user-attachments/assets/dacbcd08-0be8-47d9-8bb8-f0df7fc3e625)" />
 
 *Host and BeagleBone Black USB network configuration.*
 
-</details>
+\</details>
 
 ---
 
-# 🎥 Video Demonstration
+## 🎥 Video Demonstration
 
 The following videos provide an end-to-end view of the project, including the Yocto Linux boot process and hardware demonstration.
 
-## 1. Full Project Demonstration
+### 1. Full Project Demonstration
 
-<details>
-<summary>▶️ Watch Full Yocto Industrial Motor Monitoring Project</summary>
+\<details>
+\<summary>▶️ Watch Full Yocto Industrial Motor Monitoring Project\</summary>
 
 **YouTube Video**
 
@@ -1770,18 +1765,18 @@ The following videos provide an end-to-end view of the project, including the Yo
 
 This video demonstrates the overall project and its hardware/software integration.
 
-</details>
+\</details>
 
-## 2. Short Hardware Demonstration
+### 2. Short Hardware Demonstration
 
-<details>
-<summary>🎬 Watch Short Project Demonstration</summary>
+\<details>
+\<summary>🎬 Watch Short Project Demonstration\</summary>
 
 [▶️ Watch Short Hardware Demonstration](https://github.com/user-attachments/assets/32f44e5d-c675-4488-abaa-1e3eedab8794)
 
 *Short demonstration of the project hardware.*
 
-</details>
+\</details>
 
 ### Demonstration Sequence
 
@@ -1800,7 +1795,7 @@ The full demonstration is organized around the following sequence:
 
 ---
 
-# 🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 The following enhancements can extend the project:
 
@@ -1819,7 +1814,7 @@ The following enhancements can extend the project:
 
 ---
 
-# 🎓 Learning Outcomes
+## 🎓 Learning Outcomes
 
 This project provides practical experience in:
 
@@ -1842,7 +1837,7 @@ This project provides practical experience in:
 
 ---
 
-# 👩‍💻 Developer
+## 👩‍💻 Developer
 
 **Tabjul Laxmi Keerthana**
 
@@ -1871,14 +1866,14 @@ Embedded Software Engineer
 
 ## 📊 Programming Languages Used
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=keerthanatabjul-hub&repo=yocto-industrial-motor-monitor&layout=compact&theme=tokyonight&langs_count=8)
+
 
 ---
 
-<div align="center">
+\<p align="center">
+&#x20; \<strong>⚙️ Built with Embedded C, Yocto Linux and BeagleBone Black\</strong>
+\</p>
 
-### ⚙️ Built with Embedded C, Yocto Linux and BeagleBone Black
-
-**Industrial Motor Monitoring | Embedded Linux | Hardware Integration**
-
-</div>
+\<p align="center">
+&#x20; Industrial Motor Monitoring | Embedded Linux | Hardware Integration
+\</p>
