@@ -1696,9 +1696,8 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>📊 Application Status Dashboard</summary>
 
-**Image:** `docs/images/application-status.png`
+<img width="720" height="1600" alt="Application Status" src="https://github.com/user-attachments/assets/6d3271fc-0ccb-4d5d-b884-2cf98768881a" />
 
-![Application Status](docs/images/application-status.png)
 
 *Terminal output showing application startup, sensor readings, fault counters, configuration, and system status.*
 
@@ -1709,9 +1708,8 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>⚙️ Motor Control and Operation</summary>
 
-**Image:** `docs/images/motor-operation.jpg`
+<img width="1080" height="462" alt="Motor Operations" src="https://github.com/user-attachments/assets/1a181887-fc25-4cea-ab9a-d1492df48a5f" />
 
-![Motor Operation](docs/images/motor-operation.jpg)
 
 *BeagleBone Black connected to the L298N motor driver and DC motor.*
 
@@ -1728,7 +1726,8 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 
 **Image:** `docs/images/flame-detection.jpg`
 
-![Flame Detection](docs/images/flame-detection.jpg)
+<img width="889" height="1599" alt="FLAME" src="https://github.com/user-attachments/assets/c3ff3a69-5c43-4ffa-8bd4-1de813eaa679" />
+
 
 *Flame sensor hardware and application input/status output.*
 
@@ -1739,10 +1738,14 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🌡️ LM35 Temperature Monitoring</summary>
 
-**Image:** `docs/images/lm35-temperature.png`
+**LM35 - Values – Read/Write Verification**
 
-![Temperature Monitoring](docs/images/lm35-temperature.png)
+<img width="273" height="77" alt="LM35_value" src="https://github.com/user-attachments/assets/39af721b-ffa2-4deb-917d-cd8e42587260" />
 
+**LM35 Hardware**
+
+<img width="760" height="1008" alt="LM35_HW" src="https://github.com/user-attachments/assets/7db3d6dd-79e9-4e62-99bf-541068577e40" />
+ 
 *LM35 sensor wiring and terminal temperature readings.*
 
 </details>
@@ -1754,11 +1757,12 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 
 **EEPROM Values – Read/Write Verification**
 
-![EEPROM Values](https://github.com/user-attachments/assets/f8821d0d-d496-4b11-8ab5-e9cad6455fca)
+<img width="776" height="364" alt="eeprom_values (2)" src="https://github.com/user-attachments/assets/f91463b5-6408-43a2-9384-49f288d169dc" />
 
 **EEPROM Hardware**
 
-![EEPROM Hardware](https://github.com/user-attachments/assets/b85c2452-f51b-4f73-bdea-5525f8de40ca)
+<img width="1276" height="1256" alt="EEPROM_HW (3)" src="https://github.com/user-attachments/assets/2eba3e86-08b8-44e3-bfeb-117692d3cc91" />
+
 
 *EEPROM hardware and available read/write verification evidence.*
 
@@ -1769,9 +1773,17 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🚨 LED and Buzzer Alerts</summary>
 
-**Image:** `docs/images/led-buzzer-alert.jpg`
+**BUZZER**
 
-![LED and Buzzer](docs/images/led-buzzer-alert.jpg)
+https://github.com/user-attachments/assets/52aa6a54-b306-4abc-99db-4d485c4c69ba
+
+**GREEN LED**
+
+<img width="720" height="1600" alt="GREEN_LED" src="https://github.com/user-attachments/assets/824691f5-92eb-4799-8229-d35e6f4fe5fb" />
+
+**RED LED**
+
+<img width="445" height="569" alt="RED_LED" src="https://github.com/user-attachments/assets/6fa0d1c8-4858-4511-a2ee-ce40bf8c76e7" />
 
 *Red and green LED indicators and buzzer hardware.*
 
@@ -1782,9 +1794,7 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🔌 Complete Industrial Motor Hardware Setup</summary>
 
-**Image:** `docs/images/industrial-motor-guardian-hardware.png`
-
-![Industrial Motor Hardware](docs/images/industrial-motor-guardian-hardware.png)
+<img width="720" height="1600" alt="Complete Hardware Setup" src="https://github.com/user-attachments/assets/d5fb063a-6c3f-4d98-8dfd-f17e16c6f79e" />
 
 *Complete project hardware setup.*
 
@@ -1795,9 +1805,9 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🐧 Yocto Linux Boot on BeagleBone Black</summary>
 
-**Image:** `docs/images/yocto-boot.png`
 
-![Yocto Boot](docs/images/yocto-boot.png)
+https://github.com/user-attachments/assets/280bb0e3-f68d-4383-a296-9a465e2c1541
+
 
 *Serial console showing the customized Yocto Linux image booting on BeagleBone Black.*
 
@@ -1808,9 +1818,8 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🌐 USB ECM Networking</summary>
 
-**Image:** `docs/images/yocto-usb-networking.png`
+<img width="1032" height="1018" alt="USB Networking" src="https://github.com/user-attachments/assets/dacbcd08-0be8-47d9-8bb8-f0df7fc3e625" />
 
-![USB Networking](docs/images/yocto-usb-networking.png)
 
 *Host and BeagleBone Black USB network configuration.*
 
@@ -1821,9 +1830,7 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 <details>
 <summary>🔧 Hardware Wiring and Peripheral Connections</summary>
 
-**Image:** `docs/images/hardware-setup.jpg`
-
-![Hardware Setup](docs/images/hardware-setup.jpg)
+<img width="720" height="1600" alt="HARDWARE_IMAGE" src="https://github.com/user-attachments/assets/6704d377-48ae-4876-acaa-ab98f4649f94" />
 
 *Close-up photograph of wiring and peripheral connections.*
 
@@ -1835,7 +1842,22 @@ The following screenshots and videos demonstrate the Industrial Motor Monitoring
 
 # 🎥 Project Demonstration
 
-A project demonstration video can be added here after uploading it to a video hosting service.
+<details>
+<summary>▶️ Hardware FULL Video</summary>
+
+**YOCTO_YOUTUBE VIDEO_LINK**
+https://youtu.be/UPJE77HoSS8?si=FuMROz5cB4Zjk781
+**YOCTO_SHORT VIDEO**
+
+
+https://github.com/user-attachments/assets/32f44e5d-c675-4488-abaa-1e3eedab8794
+
+
+
+*Close-up photograph of wiring and peripheral connections.*
+
+</details>
+
 
 ### Demonstration Sequence
 
