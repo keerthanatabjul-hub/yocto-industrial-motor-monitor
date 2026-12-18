@@ -1,3 +1,4 @@
+ <div align="center">
 # ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
 
 ### BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd
