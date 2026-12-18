@@ -1604,7 +1604,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 ### Normal Operating Condition
 
-In this demonstration, the DC motor is rotating while the IR sensor continuously monitors the motor-related activity.
+In this demonstration, the DC motor is rotating while the IR sensor monitors motor-related activity.
 
 When the expected IR sensor activity is detected within the configured monitoring period:
 
@@ -1616,11 +1616,7 @@ When the expected IR sensor activity is detected within the configured monitorin
 
 ### Hardware Demonstration
 
-
-
-https://github.com/user-attachments/assets/8ea5ee3f-319d-4f87-8364-0c96ed3c6c0d
-
-
+<img width="900" alt="IR Sensor Normal Motor Operation" src="https://github.com/user-attachments/assets/8ea5ee3f-319d-4f87-8364-0c96ed3c6c0d" />
 
 *IR sensor monitoring during normal motor rotation, with no stall-related fault detected.*
 
