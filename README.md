@@ -3,7 +3,6 @@
 <img src="https://raw.githubusercontent.com/yoctoproject/yocto-docs/master/documentation/figures/yocto-project.png" width="180" alt="Yocto Project">
 
 # ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
-
 ---
 ### BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd
 
