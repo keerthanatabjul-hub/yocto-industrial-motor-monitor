@@ -1854,8 +1854,6 @@ This project provides practical experience in:
 
 **Tabjul Laxmi Keerthana**
 
-Embedded Software Engineer
-
 ### Technical Interests
 
 - Embedded C / C++
