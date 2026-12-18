@@ -1,6 +1,24 @@
+<p align="center">
+  <img src="https://www.yoctoproject.org/wp-content/uploads/2023/01/YoctoProject_Logo_RGB.svg" width="180" alt="Yocto Project Logo">
+</p>
 
-# ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
+<h1 align="center">
+  ⚙️ Yocto-Based Industrial Motor<br>
+  Monitoring & Safety System
+</h1>
 
+<h3 align="center">
+  BeagleBone Black | Embedded Linux | Yocto Project | Embedded C
+</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-BeagleBone%20Black-orange">
+  <img src="https://img.shields.io/badge/Build-Yocto%20Project-blue">
+  <img src="https://img.shields.io/badge/Language-Embedded%20C-green">
+  <img src="https://img.shields.io/badge/OS-Embedded%20Linux-black">
+</p>
+
+---
 ### BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd
 
 **A Linux-based industrial motor monitoring prototype featuring motor control, stall-related monitoring, flame detection, temperature monitoring, fault indication, and EEPROM data logging.**
