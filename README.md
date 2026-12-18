@@ -1,9 +1,6 @@
 <h1 align="center">
     ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System
 </h1>
-<p align="center">
-  <img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
-</p>
 
 <p align="center">
   <strong>BeagleBone Black | Yocto Project | Embedded C | Embedded Linux | GPIO | I2C | systemd</strong>
@@ -24,7 +21,10 @@
 </p>
 
 ---
-
+<p align="center">
+  <img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
+</p>
+---
 ## 📑 Table of Contents
 
 1. [Project Overview](#-project-overview)
