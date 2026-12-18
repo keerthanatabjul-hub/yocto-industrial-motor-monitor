@@ -1731,12 +1731,6 @@ Motor Operation    : CONTINUING
 
 <img width="720" alt="Complete Hardware Setup" src="https://github.com/user-attachments/assets/d5fb063a-6c3f-4d98-8dfd-f17e16c6f79e" />
 
-**Hardware Wiring and Peripheral Connections**
-
-<img width="720" alt="Hardware Connections" src="https://github.com/user-attachments/assets/6704d377-48ae-4876-acaa-ab98f4649f94" />
-
-*Complete hardware arrangement and close-up view of wiring and peripheral connections. If these two images show the same view, retain only the clearer photograph.*
-
 </details>
 
 ### 9. Yocto Linux Boot
