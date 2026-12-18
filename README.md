@@ -1663,118 +1663,175 @@ Check the kernel gadget configuration and inspect the setup script logs.
 
 # 📸 Screenshots and Demonstration
 
-Add actual screenshots and photographs to the `docs/images/` directory in the repository.
-
-The following sections use example paths. Images will display after the corresponding files are uploaded with matching names.
+The following screenshots and videos demonstrate the Industrial Motor Monitoring and Safety System. Click each section title to expand and view the corresponding visual.
 
 ## 1. Overall Project Overview
 
-**Image file:** `docs/images/industrial-motor-guardian-overview.png`
+<details>
+<summary>🖥️ Industrial Motor Guardian – Project Overview</summary>
+
+**Image:** `docs/images/industrial-motor-guardian-overview.png`
 
 ![Industrial Motor Monitoring Overview](docs/images/industrial-motor-guardian-overview.png)
 
-*Recommended visual: Complete project overview showing BeagleBone Black, motor driver, sensors, motor, and monitoring components.*
+*Complete project overview showing BeagleBone Black, motor driver, sensors, motor, and monitoring components.*
+
+</details>
 
 ## 2. Hardware System Architecture
 
-**Image file:** `docs/images/system-architecture.png`
+<details>
+<summary>🏗️ System Architecture</summary>
+
+**Image:** `docs/images/system-architecture.png`
 
 ![System Architecture](docs/images/system-architecture.png)
 
-*Recommended visual: Detailed architecture figure showing the hardware, Linux interfaces, application modules, and their connections.*
+*Detailed architecture showing hardware, Linux interfaces, application modules, and their connections.*
+
+</details>
 
 ## 3. Application Status
 
-**Image file:** `docs/images/application-status.png`
+<details>
+<summary>📊 Application Status Dashboard</summary>
+
+**Image:** `docs/images/application-status.png`
 
 ![Application Status](docs/images/application-status.png)
 
-*Recommended visual: Terminal output showing application startup, status, sensor values, and system state.*
+*Terminal output showing application startup, sensor readings, fault counters, configuration, and system status.*
+
+</details>
 
 ## 4. Motor Operation
 
-**Image file:** `docs/images/motor-operation.jpg`
+<details>
+<summary>⚙️ Motor Control and Operation</summary>
+
+**Image:** `docs/images/motor-operation.jpg`
 
 ![Motor Operation](docs/images/motor-operation.jpg)
 
-*Recommended visual: BeagleBone Black connected to the L298N motor driver and DC motor.*
+*BeagleBone Black connected to the L298N motor driver and DC motor.*
+
+</details>
 
 ## 5. Flame Sensor Monitoring
 
-**Image file:** `docs/images/flame-detection.jpg`
+<details>
+<summary>🔥 Flame Sensor Detection</summary>
 
+**Video:** Flame sensor demonstration
 
+[▶️ Watch Flame Sensor Demonstration](https://github.com/user-attachments/assets/2fd8011b-411b-4635-8253-f41a0da7e496)
 
+**Image:** `docs/images/flame-detection.jpg`
 
+![Flame Detection](docs/images/flame-detection.jpg)
 
-https://github.com/user-attachments/assets/2fd8011b-411b-4635-8253-f41a0da7e496
+*Flame sensor hardware and application input/status output.*
 
-
-
-
-*Recommended visual: Flame sensor hardware and its application input/status output.*
+</details>
 
 ## 6. LM35 Temperature Monitoring
 
+<details>
+<summary>🌡️ LM35 Temperature Monitoring</summary>
 
-**Image file:** `docs/images/lm35-temperature.png`
+**Image:** `docs/images/lm35-temperature.png`
 
 ![Temperature Monitoring](docs/images/lm35-temperature.png)
 
-*Recommended visual: LM35 sensor wiring and terminal temperature readings.*
+*LM35 sensor wiring and terminal temperature readings.*
+
+</details>
 
 ## 7. EEPROM Output
 
-**Image file:** `docs/images/eeprom-output.png`
-EEPROM_values
-<img width="925" height="413" alt="eeprom_values" src="https://github.com/user-attachments/assets/f8821d0d-d496-4b11-8ab5-e9cad6455fca" />
-EEPROM_hardware
-<img width="720" height="1600" alt="eeprom_hw" src="https://github.com/user-attachments/assets/b85c2452-f51b-4f73-bdea-5525f8de40ca" />
+<details>
+<summary>💾 I2C EEPROM Read/Write Output</summary>
 
+**EEPROM Values – Read/Write Verification**
 
-*Recommended visual: I2C EEPROM detection and read/write verification output.*
+![EEPROM Values](https://github.com/user-attachments/assets/f8821d0d-d496-4b11-8ab5-e9cad6455fca)
+
+**EEPROM Hardware**
+
+![EEPROM Hardware](https://github.com/user-attachments/assets/b85c2452-f51b-4f73-bdea-5525f8de40ca)
+
+*EEPROM hardware and available read/write verification evidence.*
+
+</details>
 
 ## 8. LED and Buzzer Indication
 
-**Image file:** `docs/images/led-buzzer-alert.jpg`
+<details>
+<summary>🚨 LED and Buzzer Alerts</summary>
+
+**Image:** `docs/images/led-buzzer-alert.jpg`
 
 ![LED and Buzzer](docs/images/led-buzzer-alert.jpg)
 
-*Recommended visual: Red and green LED indicators and buzzer hardware.*
+*Red and green LED indicators and buzzer hardware.*
+
+</details>
 
 ## 9. Complete Hardware Setup
 
-**Image file:** `docs/images/industrial-motor-guardian-hardware.png`
+<details>
+<summary>🔌 Complete Industrial Motor Hardware Setup</summary>
+
+**Image:** `docs/images/industrial-motor-guardian-hardware.png`
 
 ![Industrial Motor Hardware](docs/images/industrial-motor-guardian-hardware.png)
 
-*Recommended visual: A clear photograph of the complete project setup.*
+*Complete project hardware setup.*
+
+</details>
 
 ## 10. Yocto Linux Boot
 
-**Image file:** `docs/images/yocto-boot.png`
+<details>
+<summary>🐧 Yocto Linux Boot on BeagleBone Black</summary>
+
+**Image:** `docs/images/yocto-boot.png`
 
 ![Yocto Boot](docs/images/yocto-boot.png)
 
-*Recommended visual: Serial console showing the customized Linux image booting on BeagleBone Black.*
+*Serial console showing the customized Yocto Linux image booting on BeagleBone Black.*
+
+</details>
 
 ## 11. USB Networking
 
-**Image file:** `docs/images/yocto-usb-networking.png`
+<details>
+<summary>🌐 USB ECM Networking</summary>
+
+**Image:** `docs/images/yocto-usb-networking.png`
 
 ![USB Networking](docs/images/yocto-usb-networking.png)
 
-*Recommended visual: Host and BeagleBone Black USB network configuration.*
+*Host and BeagleBone Black USB network configuration.*
+
+</details>
 
 ## 12. Hardware Connections
 
-**Image file:** `docs/images/hardware-setup.jpg`
+<details>
+<summary>🔧 Hardware Wiring and Peripheral Connections</summary>
+
+**Image:** `docs/images/hardware-setup.jpg`
 
 ![Hardware Setup](docs/images/hardware-setup.jpg)
 
-*Recommended visual: Close-up photograph of the wiring and peripheral connections.*
+*Close-up photograph of wiring and peripheral connections.*
+
+</details>
 
 ---
+
+**Note:** Add the corresponding image files to `docs/images/` using the exact filenames shown above. The Flame Sensor and EEPROM sections already reference your supplied GitHub attachments. Only add screenshots that represent actual project results.
 
 # 🎥 Project Demonstration
 
