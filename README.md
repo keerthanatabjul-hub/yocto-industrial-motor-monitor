@@ -1597,7 +1597,43 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 3. Flame Sensor Monitoring
+## 3. IR Sensor – Normal Motor Operation (No Fault Detected)
+
+<details>
+<summary>🔍 IR Sensor Monitoring – Motor Running Normally</summary>
+
+### Normal Operating Condition
+
+In this demonstration, the DC motor is rotating while the IR sensor continuously monitors the motor-related activity.
+
+When the expected IR sensor activity is detected within the configured monitoring period:
+
+- The motor continues rotating.
+- No stall-related fault is generated.
+- The safety manager maintains the normal operating state.
+- The green LED indicates normal motor operation, if configured.
+- The red LED and buzzer remain inactive.
+
+### Hardware Demonstration
+
+
+
+https://github.com/user-attachments/assets/8ea5ee3f-319d-4f87-8364-0c96ed3c6c0d
+
+
+
+*IR sensor monitoring during normal motor rotation, with no stall-related fault detected.*
+
+### Expected Application Status
+
+```text
+Motor Status       : RUNNING
+IR Sensor Status   : NORMAL
+Stall Condition    : NOT DETECTED
+Fault Status       : NO ERROR
+Motor Operation    : CONTINUING
+
+## 4. Flame Sensor Monitoring
 
 <details>
 <summary>🔥 Flame Sensor Detection</summary>
@@ -1614,7 +1650,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 4. LM35 Temperature Monitoring
+## 5. LM35 Temperature Monitoring
 
 <details>
 <summary>🌡️ LM35 Temperature Monitoring</summary>
@@ -1631,7 +1667,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 5. EEPROM Read/Write
+## 6. EEPROM Read/Write
 
 <details>
 <summary>💾 I2C EEPROM Read/Write Output and Hardware</summary>
@@ -1648,7 +1684,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 6. LED and Buzzer Indication
+## 7. LED and Buzzer Indication
 
 <details>
 <summary>🚨 LED and Buzzer Alerts</summary>
@@ -1669,7 +1705,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 7. Complete Hardware Setup and Connections
+## 8. Complete Hardware Setup and Connections
 
 <details>
 <summary>🔌 Complete Industrial Motor Hardware Setup and Wiring</summary>
@@ -1686,7 +1722,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 8. Yocto Linux Boot
+## 9. Yocto Linux Boot
 
 <details>
 <summary>🐧 Yocto Linux Boot on BeagleBone Black</summary>
@@ -1697,7 +1733,7 @@ Each section is collapsed by default. Click a heading to expand and view its scr
 
 </details>
 
-## 9. USB ECM Networking
+## 10. USB ECM Networking
 
 <details>
 <summary>🌐 USB ECM Networking</summary>
