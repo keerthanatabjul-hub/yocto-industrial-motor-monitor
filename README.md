@@ -165,7 +165,8 @@ flowchart TB
 
 ### 🖼️ Detailed Architecture Figure
 
-![System Architecture](docs/images/system-architecture.png)
+<img width="2856" height="1776" alt="industrial_motor_system_architecture" src="https://github.com/user-attachments/assets/2e750cad-33d9-4340-b08b-fdb81b55b03d" />
+
 
 *Detailed visual representation of the hardware interfaces, embedded Linux application, monitoring modules, motor control, and safety components.*
 
@@ -1674,7 +1675,7 @@ The following sections use example paths. Images will display after the correspo
 
 *Recommended visual: Complete project overview showing BeagleBone Black, motor driver, sensors, motor, and monitoring components.*
 
-## 2. System Architecture
+## 2. Hardware System Architecture
 
 **Image file:** `docs/images/system-architecture.png`
 
@@ -1702,7 +1703,11 @@ The following sections use example paths. Images will display after the correspo
 
 **Image file:** `docs/images/flame-detection.jpg`
 
-![Flame Detection](docs/images/flame-detection.jpg)
+
+
+https://github.com/user-attachments/assets/995fe70d-018d-4a33-856e-d5f085caf000
+
+
 
 *Recommended visual: Flame sensor hardware and its application input/status output.*
 
