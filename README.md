@@ -21,7 +21,7 @@
 ## 🖼️ Project Visual Representation
 
 <p align="center">
-  <img src="docs/images/industrial-motor-guardian-overview.png"
+  <img src="https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor/raw/main/docs/images/industrial-motor-guardian-overview.png"
        alt="Industrial Motor Guardian - Smart Safety System"
        width="850">
 </p>
