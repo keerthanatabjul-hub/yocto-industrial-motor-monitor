@@ -835,7 +835,7 @@ This section provides direct access to the project's Embedded C source files, he
 
 Click a filename to open its corresponding file in GitHub.
 
-**Repository layout note:** The custom Yocto layer is stored directly at the repository root. The repository does not contain an additional `meta-industrial-monitor/` directory.
+**Repository layout note:** The custom Yocto layer is stored directly at the repository root. 
 
 ### 1. Embedded C Source Files
 
