@@ -18,42 +18,42 @@
   <img src="https://img.shields.io/badge/Service-systemd-lightgrey" alt="systemd" />
 </p>
 
-## Table of Contents
+## 📑 Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Project Objectives](#project-objectives)
-3. [Feature Summary](#feature-summary)
-4. [System Architecture](#system-architecture)
-5. [Working Principle](#working-principle)
-6. [Motor Control](#motor-control)
-7. [IR-Based Motor Stall Monitoring](#ir-based-motor-stall-monitoring)
-8. [Flame Detection](#flame-detection)
-9. [Temperature Monitoring Using LM35](#temperature-monitoring-using-lm35)
-10. [EEPROM Data Logging](#eeprom-data-logging)
-11. [Command-Line Interface](#command-line-interface)
-12. [LED and Buzzer Indications](#led-and-buzzer-indications)
-13. [Hardware Requirements](#hardware-requirements)
-14. [GPIO and Peripheral Pin Mapping](#gpio-and-peripheral-pin-mapping)
-15. [Electrical Safety Considerations](#electrical-safety-considerations)
-16. [Software Architecture](#software-architecture)
-17. [Source Code Navigation](#source-code-navigation)
-18. [Project Directory Structure](#project-directory-structure)
-19. [Yocto Project Setup](#yocto-project-setup)
-20. [Build Instructions](#build-instructions)
-21. [Deploying the Image](#deploying-the-image)
-22. [Custom Yocto Layer and Recipe Structure](#custom-yocto-layer-and-recipe-structure)
-23. [Application Configuration](#application-configuration)
-24. [systemd Service](#systemd-service)
-25. [USB ECM Networking and SSH](#usb-ecm-networking-and-ssh)
-26. [Testing and Verification](#testing-and-verification)
-27. [Troubleshooting](#troubleshooting)
-28. [Tools and Technologies](#tools-and-technologies)
-29. [Screenshots and Demonstration](#screenshots-and-demonstration)
-30. [Video Demonstration](#video-demonstration)
-31. [Future Enhancements](#future-enhancements)
-32. [Learning Outcomes](#learning-outcomes)
-33. [Developer](#developer)
-34. [Programming Languages Used](#programming-languages-used)
+1. [Project Overview](#-project-overview)
+2. [Project Objectives](#-project-objectives)
+3. [Feature Summary](#-feature-summary)
+4. [System Architecture](#-system-architecture)
+5. [Working Principle](#-working-principle)
+6. [Motor Control](#-motor-control)
+7. [IR-Based Motor Stall Monitoring](#-ir-based-motor-stall-monitoring)
+8. [Flame Detection](#-flame-detection)
+9. [Temperature Monitoring Using LM35](#-temperature-monitoring-using-lm35)
+10. [EEPROM Data Logging](#-eeprom-data-logging)
+11. [Command-Line Interface](#-command-line-interface)
+12. [LED and Buzzer Indications](#-led-and-buzzer-indications)
+13. [Hardware Requirements](#-hardware-requirements)
+14. [GPIO and Peripheral Pin Mapping](#-gpio-and-peripheral-pin-mapping)
+15. [Electrical Safety Considerations](#-electrical-safety-considerations)
+16. [Software Architecture](#-software-architecture)
+17. [Source Code Navigation](#-source-code-navigation)
+18. [Project Directory Structure](#-project-directory-structure)
+19. [Yocto Project Setup](#-yocto-project-setup)
+20. [Build Instructions](#-build-instructions)
+21. [Deploying the Image](#-deploying-the-image)
+22. [Custom Yocto Layer and Recipe Structure](#-custom-yocto-layer-and-recipe-structure)
+23. [Application Configuration](#-application-configuration)
+24. [systemd Service](#-systemd-service)
+25. [USB ECM Networking and SSH](#-usb-ecm-networking-and-ssh)
+26. [Testing and Verification](#-testing-and-verification)
+27. [Troubleshooting](#-troubleshooting)
+28. [Tools and Technologies](#-tools-and-technologies)
+29. [Screenshots and Demonstration](#-screenshots-and-demonstration)
+30. [Video Demonstration](#-video-demonstration)
+31. [Future Enhancements](#-future-enhancements)
+32. [Learning Outcomes](#-learning-outcomes)
+33. [Developer](#-developer)
+
 ---
 
 <p align="center">
@@ -62,7 +62,7 @@
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
 The **Yocto-Based Industrial Motor Monitoring and Safety System** is an Embedded Linux project developed using the BeagleBone Black platform.
 
@@ -103,7 +103,7 @@ The monitoring application is developed in **Embedded C** and uses Linux interfa
 
 ---
 
-## Project Objectives
+## 🎯 Project Objectives
 
 1. Build a customized Linux image for BeagleBone Black using Yocto.
 2. Develop a modular Embedded C application.
@@ -119,7 +119,7 @@ The monitoring application is developed in **Embedded C** and uses Linux interfa
 
 ---
 
-## Feature Summary
+## 🚀 Feature Summary
 
 | Feature | Description | Interface |
 |---|---|---|
@@ -142,7 +142,7 @@ The above features represent the project's hardware and software functionality. 
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 The system is divided into hardware, Embedded Linux, hardware abstraction, application, and service layers.
 
@@ -206,7 +206,7 @@ systemd manages application startup and service lifecycle.
 
 ---
 
-## Working Principle
+## ⚙️ Working Principle
 
 The application is packaged for startup through systemd after Embedded Linux boots.
 
@@ -252,11 +252,11 @@ flowchart TD
     P --> G
 ```
 
-**Runtime note:** The current application reads commands from standard input. Running it manually in a terminal provides the interactive CLI. A systemd service normally does not provide an interactive terminal. The current application therefore needs a dedicated non-interactive runtime mode or another command interface before it can be considered a fully unattended background monitoring service. See the [systemd Service](#systemd-service) section.
+**Runtime note:** The current application reads commands from standard input. Running it manually in a terminal provides the interactive CLI. A systemd service normally does not provide an interactive terminal. The current application therefore needs a dedicated non-interactive runtime mode or another command interface before it can be considered a fully unattended background monitoring service. See the [systemd Service](#-systemd-service) section.
 
 ---
 
-## Motor Control
+## 🔄 Motor Control
 
 The DC motor is controlled using an L298N motor driver.
 
@@ -308,7 +308,7 @@ The application stops the current direction before applying the opposite directi
 
 ---
 
-## IR-Based Motor Stall Monitoring
+## 🔍 IR-Based Motor Stall Monitoring
 
 An IR sensor is used to monitor motor-related activity.
 
@@ -357,7 +357,7 @@ An encoder or a properly designed pulse-counting mechanism would be required for
 
 ---
 
-## Flame Detection
+## 🔥 Flame Detection
 
 A flame sensor is connected to a BeagleBone Black GPIO input.
 
@@ -409,7 +409,7 @@ Its response should be checked under controlled conditions. The sensor should no
 
 ---
 
-## Temperature Monitoring Using LM35
+## 🌡️ Temperature Monitoring Using LM35
 
 The LM35 temperature sensor provides an analog voltage proportional to temperature.
 
@@ -510,7 +510,7 @@ Reference: [Texas Instruments LM35 Datasheet](https://www.ti.com/lit/ds/symlink/
 
 ---
 
-## EEPROM Data Logging
+## 💾 EEPROM Data Logging
 
 An I2C EEPROM is used for storing system information and fault counters.
 
@@ -587,7 +587,7 @@ EEPROM read/write operation is demonstrated in the screenshots below. Read-back 
 
 ---
 
-## Command-Line Interface
+## 🖥️ Command-Line Interface
 
 The application provides a command-line interface for interacting with the motor monitoring system.
 
@@ -672,7 +672,7 @@ For unattended monitoring, the application should be extended with a non-interac
 
 ---
 
-## LED and Buzzer Indications
+## 🚨 LED and Buzzer Indications
 
 LEDs and a buzzer provide local indications of system operating conditions.
 
@@ -705,7 +705,7 @@ The table represents the intended indication behavior. Actual output timing and 
 
 ---
 
-## Hardware Requirements
+## 🔌 Hardware Requirements
 
 | Component | Purpose |
 |---|---|
@@ -725,7 +725,7 @@ The table represents the intended indication behavior. Actual output timing and 
 
 ---
 
-## GPIO and Peripheral Pin Mapping
+## 📍 GPIO and Peripheral Pin Mapping
 
 The following table represents the project's configured pin mapping.
 
@@ -758,7 +758,7 @@ The I2C adapter number exposed by Linux should also be verified. The configured 
 
 ---
 
-## Electrical Safety Considerations
+## ⚠️ Electrical Safety Considerations
 
 The BeagleBone Black uses 3.3 V GPIO logic and has ADC inputs with a maximum input voltage of 1.8 V.
 
@@ -782,7 +782,7 @@ This prototype is not a certified industrial safety controller.
 
 ---
 
-## Software Architecture
+## 🧱 Software Architecture
 
 The application is divided into multiple modules to improve maintainability and separation of responsibilities.
 
@@ -827,7 +827,7 @@ flowchart TD
 
 ---
 
-## Source Code Navigation
+## 📂 Source Code Navigation
 
 This section provides direct access to the project's Embedded C source files, header files, configuration files, and Yocto build metadata.
 
@@ -914,7 +914,7 @@ These files represent the project's source organization and build components. Th
 
 ---
 
-## Project Directory Structure
+## 📁 Project Directory Structure
 
 The custom layer is stored directly at the repository root.
 
@@ -982,7 +982,7 @@ yocto-industrial-motor-monitor/
 
 ---
 
-## Yocto Project Setup
+## 🐧 Yocto Project Setup
 
 The project uses the Yocto Project with the Poky Scarthgap release.
 
@@ -1072,7 +1072,7 @@ bitbake-layers show-layers
 
 ---
 
-## Build Instructions
+## 🛠️ Build Instructions
 
 ### Step 1: Initialize the Yocto Build Environment
 
@@ -1195,7 +1195,7 @@ The generated image location depends on the selected machine, BSP, and image con
 
 ---
 
-## Deploying the Image
+## 📦 Deploying the Image
 
 After a successful build, locate the generated image under the deploy directory.
 
@@ -1224,7 +1224,7 @@ The exact output filename and image format depend on the selected machine and im
 
 ---
 
-## Custom Yocto Layer and Recipe Structure
+## 🧩 Custom Yocto Layer and Recipe Structure
 
 The custom layer contains recipes for the application, image, USB networking, and kernel configuration.
 
@@ -1335,7 +1335,7 @@ The actual files included in a recipe are determined by its `SRC_URI`.
 
 ---
 
-## Application Configuration
+## ⚙️ Application Configuration
 
 The application configuration file is:
 
@@ -1409,7 +1409,7 @@ maximum_rpm=1800
 
 ---
 
-## systemd Service
+## 🔁 systemd Service
 
 The industrial monitoring application is packaged with a systemd service.
 
@@ -1516,7 +1516,7 @@ Until that application behavior is implemented and verified, describe the curren
 
 ---
 
-## USB ECM Networking and SSH
+## 🌐 USB ECM Networking and SSH
 
 The project includes a USB Ethernet networking implementation using the USB ECM gadget interface.
 
@@ -1643,7 +1643,7 @@ The presence of a USB networking recipe in the layer does not automatically mean
 
 ---
 
-## Testing and Verification
+## 🧪 Testing and Verification
 
 The project has been tested on the BeagleBone Black hardware. The following table summarizes the main functional verification scenarios and expected behavior.
 
@@ -1740,7 +1740,7 @@ bitbake -e virtual/kernel | grep '^PN='
 
 ---
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 ### 1. Application Does Not Start
 
@@ -1854,7 +1854,7 @@ Inspect the final kernel configuration after the kernel configuration task has c
 
 ---
 
-## Tools and Technologies
+## 🧰 Tools and Technologies
 
 | Category | Technology |
 |---|---|
@@ -1878,7 +1878,7 @@ Inspect the final kernel configuration after the kernel configuration task has c
 
 ---
 
-## Screenshots and Demonstration
+## 📸 Screenshots and Demonstration
 
 The following screenshots and videos demonstrate different aspects of the Industrial Motor Monitoring and Safety System.
 
@@ -2056,7 +2056,7 @@ Motor Operation    : CONTINUING
 
 ---
 
-## Video Demonstration
+## 🎥 Video Demonstration
 
 The following videos provide an end-to-end view of the project, including the Yocto Linux boot process and hardware demonstration.
 
@@ -2101,7 +2101,7 @@ The full demonstration is organized around the following sequence:
 
 ---
 
-## Future Enhancements
+## 🔮 Future Enhancements
 
 The following enhancements can extend the project:
 
@@ -2120,7 +2120,7 @@ The following enhancements can extend the project:
 
 ---
 
-## Learning Outcomes
+## 🎓 Learning Outcomes
 
 This project provides practical experience in:
 
@@ -2143,7 +2143,7 @@ This project provides practical experience in:
 
 ---
 
-## Developer
+## 👩‍💻 Developer
 
 **Tabjul Laxmi Keerthana**
 
@@ -2168,7 +2168,7 @@ This project provides practical experience in:
 
 [Yocto Industrial Motor Monitor](https://github.com/keerthanatabjul-hub/yocto-industrial-motor-monitor)
 
-## Programming Languages Used
+## 📊 Programming Languages Used
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=keerthanatabjul-hub&repo=yocto-industrial-motor-monitor&layout=compact&theme=tokyonight&langs_count=8)
 
