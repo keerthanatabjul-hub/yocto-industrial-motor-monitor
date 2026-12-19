@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="YOUR_BANNER_IMAGE_URL" width="100%" alt="Yocto Industrial Motor Monitoring System"/>
-</p>
 
 <h1 align="center">
   <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System 🛡️🏭</strong>
