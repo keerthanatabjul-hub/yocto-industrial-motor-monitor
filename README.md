@@ -1,5 +1,13 @@
 <p align="center">
-   <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System🛡️🏭</strong>
+  <img src="YOUR_BANNER_IMAGE_URL" width="100%" alt="Yocto Industrial Motor Monitoring System"/>
+</p>
+
+<h1 align="center">
+  <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System 🛡️🏭</strong>
+</h1>
+
+<p align="center">
+  <strong>BeagleBone Black | Yocto Project | Embedded Linux | Embedded C</strong>
 </p>
 
 <p align="center">
