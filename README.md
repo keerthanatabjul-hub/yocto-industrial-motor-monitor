@@ -18,14 +18,6 @@
   <img src="https://img.shields.io/badge/Service-systemd-lightgrey" alt="systemd" />
 </p>
 
----
-
-<p align="center">
-  <img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
-</p>
-
----
-
 ## 📑 Table of Contents
 
 1. [Project Overview](#-project-overview)
@@ -61,6 +53,12 @@
 31. [Future Enhancements](#-future-enhancements)
 32. [Learning Outcomes](#-learning-outcomes)
 33. [Developer](#-developer)
+
+---
+
+<p align="center">
+  <img width="1060" alt="Yocto-Based Industrial Motor Monitoring and Safety System Banner" src="https://github.com/user-attachments/assets/fc8ef1b7-cb7e-491f-b405-5ff9202eae0d" />
+</p>
 
 ---
 
