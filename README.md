@@ -1,4 +1,4 @@
-
+<p align="center"> <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System🛡️🏭</strong> </p>
 <h1 align="center">
   <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System 🛡️🏭</strong>
 </h1>
