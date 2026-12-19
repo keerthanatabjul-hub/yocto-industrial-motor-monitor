@@ -1,12 +1,6 @@
-<p align="center"> <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System🛡️🏭</strong> </p>
+
 <h1 align="center">
   <strong>🐧⚙️ Yocto-Based Industrial Motor Monitoring & Safety System 🛡️🏭</strong>
-</h1>
-<h1 align="center">
-  <strong>
-    <img src="https://img.icons8.com/color/48/linux.png" width="42" height="42" alt="Linux"/>
-    ⚙️ Yocto-Based Industrial Motor Monitoring & Safety System 🛡️🏭
-  </strong>
 </h1>
 
 <p align="center">
