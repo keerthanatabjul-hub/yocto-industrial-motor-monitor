@@ -1672,7 +1672,7 @@ Motor Operation    : CONTINUING
 <details>
 <summary>🌡️ LM35 Temperature Monitoring</summary>
 
-**LM35 Values – Read/Write Verification**
+**LM35 Temperature Readings**
 
 <img width="273" alt="LM35 Values" src="https://github.com/user-attachments/assets/39af721b-ffa2-4deb-917d-cd8e42587260" />
 
